@@ -15,6 +15,8 @@ namespace TeatroCelestial
         [Tooltip("La escena arranca en negro y se abre (para llegar desde un portal).")]
         [SerializeField] bool fadeInOnStart = true;
         [SerializeField] float fadeInDuration = 0.4f;
+        [Tooltip("Se reproduce al fundir a negro (parpadeo o portal).")]
+        [SerializeField] AudioClip sonidoFundido;
 
         static readonly int ColorId = Shader.PropertyToID("_Color");
 
@@ -54,7 +56,12 @@ namespace TeatroCelestial
                 Destroy(material);
         }
 
-        public IEnumerator FadeOut(float duration) => StartFade(1f, duration);
+        public IEnumerator FadeOut(float duration)
+        {
+            if (sonidoFundido != null)
+                AudioSource.PlayClipAtPoint(sonidoFundido, transform.position, 0.7f);
+            return StartFade(1f, duration);
+        }
 
         public IEnumerator FadeIn(float duration) => StartFade(0f, duration);
 

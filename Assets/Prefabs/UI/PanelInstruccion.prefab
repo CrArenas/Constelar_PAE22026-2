@@ -1454,7 +1454,10 @@ MonoBehaviour:
   boton: {fileID: 5545194897599701157}
   textoBoton: {fileID: 798545534416647935}
   distancia: 1.8
+  distanciaMinima: 0.7
+  radioDespeje: 0.35
   duracionTransicion: 0.35
+  sonidoBoton: {fileID: 8300000, guid: 3294130250568a44cb68814728acc91f, type: 3}
 --- !u!1 &6691968427477998828
 GameObject:
   m_ObjectHideFlags: 0

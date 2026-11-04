@@ -15,6 +15,7 @@ namespace TeatroCelestial.BasesDeDatos
         [SerializeField] GameObject estrella;
         [SerializeField] Renderer[] totem;
         [SerializeField, ColorUsage(false, true)] Color colorTotem = new Color(0.2f, 0.9f, 1f) * 3f;
+        [SerializeField] AudioClip sonidoCompleta;
 
         static readonly int EmissionId = Shader.PropertyToID("_EmissionColor");
 
@@ -67,6 +68,8 @@ namespace TeatroCelestial.BasesDeDatos
                 if (completa)
                     StartCoroutine(Animaciones.Aparecer(estrella.transform));
             }
+            if (completa && sonidoCompleta != null)
+                AudioSource.PlayClipAtPoint(sonidoCompleta, transform.position);
             CambioEstado?.Invoke(this);
         }
 

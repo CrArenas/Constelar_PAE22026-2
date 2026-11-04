@@ -18,6 +18,7 @@ namespace TeatroCelestial.BasesDeDatos
         [SerializeField] Vector3 centroEscenario = new Vector3(0f, 1.2f, -1.5f);
         [SerializeField] Color colorFinal = new Color(1f, 0.82f, 0.45f);
         [SerializeField] float duracion = 3f;
+        [SerializeField] AudioClip sonido;
 
         static float Ancho(Renderer r, Vector3 direccion)
         {
@@ -27,6 +28,9 @@ namespace TeatroCelestial.BasesDeDatos
 
         public IEnumerator Iniciar()
         {
+            if (sonido != null)
+                AudioSource.PlayClipAtPoint(sonido, centroEscenario);
+
             var izq = telonIzquierdo.transform;
             var der = telonDerecho.transform;
             var haciaIzq = Vector3.ProjectOnPlane(telonIzquierdo.bounds.center - telonDerecho.bounds.center, Vector3.up).normalized;

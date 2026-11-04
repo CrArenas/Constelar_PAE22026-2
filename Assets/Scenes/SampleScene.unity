@@ -1832,6 +1832,7 @@ MonoBehaviour:
   color: {r: 0, g: 0, b: 0, a: 1}
   fadeInOnStart: 1
   fadeInDuration: 0.4
+  sonidoFundido: {fileID: 8300000, guid: 7cf6a019130715141931633880e9e57b, type: 3}
 --- !u!1 &1373153109 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8806329115733545877, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}

@@ -30,6 +30,7 @@ namespace TeatroCelestial
         [Tooltip("Radio del barrido que busca obstáculos (aprox. medio ancho del panel a la distancia normal).")]
         [SerializeField] float radioDespeje = 0.35f;
         [SerializeField] float duracionTransicion = 0.35f;
+        [SerializeField] AudioClip sonidoBoton;
 
         CanvasGroup grupo;
         Action alContinuar;
@@ -90,6 +91,8 @@ namespace TeatroCelestial
         {
             if (!grupo.interactable)
                 return;
+            if (sonidoBoton != null)
+                AudioSource.PlayClipAtPoint(sonidoBoton, boton.transform.position, 0.8f);
             var callback = alContinuar;
             alContinuar = null;
             Ocultar(inmediato: false);
