@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f7a457d9a26d0144a32a7aa2622a881, type: 3}
+  m_Name: Instruccion_2_Relaciones
+  m_EditorClassIdentifier: Assembly-CSharp::TeatroCelestial.FaseInstruccion
+  etiqueta: "FASE 2 \xB7 RELACIONES"
+  titulo: Tiende los puentes de luz
+  imagen: {fileID: 21300000, guid: 68038ea4cd4c2e8438cb2b021f0b7a1c, type: 3}
+  queHacer: "Apunta con el control desde un conector de llave for\xE1nea hacia el
+    conector de llave primaria de otra tabla. Si la relaci\xF3n es correcta, aparece
+    un puente de luz entre las dos."
+  analogia: "El ticket de pr\xE9stamo no copia todos los datos del usuario ni del
+    libro: solo anota el n\xFAmero de carnet y el c\xF3digo del libro, y con eso
+    basta para encontrarlos. Como un libro puede tener varios autores, hay una hoja
+    aparte que anota cada pareja libro\u2013autor."
+  enBasesDeDatos: "Ese n\xFAmero anotado es una LLAVE FOR\xC1NEA (FK): apunta a la
+    llave primaria de otra tabla. Una relaci\xF3n 1:N une una fila con muchas; una
+    relaci\xF3n N:M necesita una TABLA INTERMEDIA (LIBRO_AUTOR)."
+  textoBoton: Comenzar fase 2
