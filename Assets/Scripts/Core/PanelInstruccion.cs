@@ -34,6 +34,7 @@ namespace TeatroCelestial
 
         CanvasGroup grupo;
         Action alContinuar;
+        FaseInstruccion ultima;
         Vector3 escalaBase;
 
         void Awake()
@@ -44,9 +45,11 @@ namespace TeatroCelestial
             Ocultar(inmediato: true);
         }
 
-        public void Mostrar(FaseInstruccion fase, Action continuar)
+        /// <param name="textoBoton">Reemplaza el texto del botón de la fase (p. ej. «Cerrar» al reabrirla).</param>
+        public void Mostrar(FaseInstruccion fase, Action continuar, string textoBoton = null)
         {
             alContinuar = continuar;
+            ultima = fase;
             etiqueta.text = fase.etiqueta;
             titulo.text = fase.titulo;
             encabezadoQueHacer.text = fase.encabezadoQueHacer;
@@ -55,7 +58,7 @@ namespace TeatroCelestial
             analogia.text = fase.analogia;
             encabezadoBasesDeDatos.text = fase.encabezadoBasesDeDatos;
             enBasesDeDatos.text = fase.enBasesDeDatos;
-            textoBoton.text = fase.textoBoton;
+            this.textoBoton.text = textoBoton ?? fase.textoBoton;
             imagen.sprite = fase.imagen;
             imagen.enabled = fase.imagen != null;
 
@@ -63,6 +66,20 @@ namespace TeatroCelestial
             gameObject.SetActive(true);
             StopAllCoroutines();
             StartCoroutine(Transicion(1f));
+        }
+
+        /// <summary>Deja <paramref name="fase"/> como la explicación que <see cref="Reabrir"/> muestra, sin abrirla.</summary>
+        public void Recordar(FaseInstruccion fase) => ultima = fase;
+
+        /// <summary>
+        /// Vuelve a mostrar la última explicación frente al jugador, solo para leerla: el botón la cierra
+        /// sin avanzar el flujo. No hace nada si el panel ya está a la vista.
+        /// </summary>
+        public void Reabrir()
+        {
+            if (gameObject.activeSelf || ultima == null)
+                return;
+            Mostrar(ultima, null, "Cerrar");
         }
 
         void ColocarFrenteAlJugador()
