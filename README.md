@@ -20,7 +20,7 @@ El jugador entra a un **teatro celestial** (el lobby) con cinco portales. Cada p
 - Teatro a escala natural (unos 40 m de diámetro), con planetario y cúpula estrellada.
 - Al entrar en el portal rojo, la pantalla funde a negro y se carga la sala.
 - Música ambiental continua: no se corta al cambiar de escena.
-- Título «OBSERVATORIO ASI» sobre el planetario y el nombre de cada portal sobre su dintel (el rojo: «BASES DE DATOS I»; los demás: «PRÓXIMAMENTE»).
+- Título «OBSERVATORIO ASI» sobre el planetario y el nombre de cada portal sobre su dintel (el rojo: «BASES DE DATOS I»; los demás: «PRÓXIMAMENTE»). Ambos van sobre una placa azul noche con borde dorado y franja cian, el mismo estilo de los paneles de instrucciones.
 - Al abrir la aplicación aparece un panel de bienvenida (qué es, cómo moverse, cómo reabrir las instrucciones). Solo la primera vez por sesión.
 
 ### Sala de Bases de Datos I (`Assets/Scenes/Sala_BasesDeDatos.unity`)
@@ -37,7 +37,8 @@ Antes de cada fase aparece un **panel explicativo** frente al jugador. Tiene una
 2. **Fase 1 · Tablas y atributos.**
    - El cofre del centro guarda una ficha por cada tipo de dato que falta. Cada una tiene un contador de huecos pendientes (×N).
    - La forma de cada ficha delata su tipo: cubo = INT, prisma = VARCHAR, disco = DATE, moneda = BOOLEAN, cilindro = DECIMAL y llave dorada = PRIMARY KEY.
-   - Cada estantería muestra arriba el nombre de su tabla, y cada hueco el nombre de su columna y su tipo (p. ej. `titulo · VARCHAR`). En el cofre, cada ficha muestra su tipo y cuántas faltan.
+   - Cada estantería muestra arriba el nombre de su tabla, y cada hueco el nombre de su columna y su tipo (p. ej. `titulo · VARCHAR`). Los dos van en placas que giran para quedar siempre de frente al jugador, desde cualquier ángulo. En el cofre, cada ficha muestra su tipo y cuántas faltan.
+   - Los libros de las estanterías y los decorativos son de cuero de colores (vino, ocre, verde y azul) con páginas color crema.
    - Cada hueco de una tabla solo acepta su tipo. Si la ficha no corresponde, rebota con un destello rojo, sonido y vibración del control.
    - Al completar una tabla, se enciende su tótem y aparece su estrella en la cúpula.
 3. **Fase 2 · Relaciones.**
@@ -102,8 +103,9 @@ Assets/
 ├─ Models/                 Teatro (lobby) · BasesDeDatos (sala y kits)
 ├─ Prefabs/                Portales · UI/PanelInstruccion
 ├─ Audio/                  BasesDeDatos (efectos) · Musica
-├─ Textures/Instrucciones  Imágenes de los paneles
-├─ Materials/BasesDeDatos  Puentes de luz y faro
+├─ Textures/              Instrucciones (imágenes de los paneles) · Libros (cuero y papel)
+├─ Resources/Placa/       Sprites de las placas de los rótulos
+├─ Materials/BasesDeDatos  Puentes de luz, faro y libros
 ├─ Shaders/                ScreenFade (parpadeo VR) · Resalte (faro)
 └─ Settings/               ConfiguracionLocomocion · ResaltadoOutline · presets URP
 Modelos Blender/           Fuentes .blend del lobby
@@ -120,7 +122,7 @@ Packages/dev.ameye.linework-lite/   Free Outline (embebido)
 | `PortalTeleport`, `CambioEscena` | Viaje entre escenas con fundido. |
 | `PanelInstruccion`, `FaseInstruccion` | Panel de explicación por fase (contenido en ScriptableObjects). |
 | `ReabrirInstrucciones`, `Bienvenida` | Vuelve a mostrar la última explicación con el botón de menú (o H); muestra la bienvenida al abrir la app. |
-| `Rotulo` | Texto fijo de la escena (nombres de portales, título). |
+| `Rotulo` | Texto fijo de la escena sobre una placa (nombres de portales, título). |
 | `Resaltable` | Activa el contorno de Free Outline mediante la capa de renderizado `Resaltado`. |
 | `GuiaEspacial` | Faro que señala a dónde ir. |
 | `BloqueoAgarre` | Permite o bloquea que la mano agarre algo, sin sacarlo de un socket. |
@@ -128,7 +130,7 @@ Packages/dev.ameye.linework-lite/   Free Outline (embebido)
 | `ConfiguracionLocomocion`, `AplicarLocomocion` | Velocidad de movimiento única para todo el juego. |
 | `LocomocionTecladoSimulador` | En el simulador, WASD maneja la locomoción real en vez de la cabeza. Solo PC. |
 | `MusicaAmbiente` | Música continua entre escenas. |
-| `Etiqueta`, `MirarJugador`, `Animaciones` | Utilidades de presentación (rótulos de texto en el mundo, orientación hacia el jugador, apariciones). |
+| `Etiqueta`, `MirarJugador`, `Animaciones` | Utilidades de presentación (rótulos de texto en el mundo, con placa opcional; orientación de frente al jugador; apariciones). |
 
 **`SalaBasesDeDatos/`**
 
