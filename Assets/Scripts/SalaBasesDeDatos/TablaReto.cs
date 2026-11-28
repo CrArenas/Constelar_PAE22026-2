@@ -45,7 +45,7 @@ namespace TeatroCelestial.BasesDeDatos
             foreach (var r in GetComponentsInChildren<Renderer>())
                 limites.Encapsulate(r.bounds);
             Etiqueta.Crear(nombreTabla, transform, new Vector3(limites.center.x, limites.max.y + 0.25f, limites.center.z),
-                colorNombre, 1.6f, 0.35f, 3f, mirarJugador: true);
+                colorNombre, 1.6f, 0.35f, 3f, mirarJugador: true, placa: true);
 
             // Cada rótulo de columna ocupa el espacio entre su hueco y el vecino, para no taparse entre sí.
             float separacion = sockets.Length > 1 ? Vector3.Distance(sockets[0].transform.position, sockets[1].transform.position) : 0.3f;

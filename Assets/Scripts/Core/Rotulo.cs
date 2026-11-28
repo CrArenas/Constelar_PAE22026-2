@@ -3,7 +3,7 @@ using UnityEngine;
 namespace TeatroCelestial
 {
     /// <summary>
-    /// Rótulo fijo de la escena (nombre de un portal, título del lobby). El texto se crea al iniciar,
+    /// Rótulo fijo de la escena (nombre de un portal, título del lobby), sobre una placa. El texto se crea al iniciar,
     /// en la posición del objeto y de cara a su eje +Z (o mirando al jugador).
     /// </summary>
     public class Rotulo : MonoBehaviour
@@ -16,7 +16,7 @@ namespace TeatroCelestial
         [SerializeField] bool mirarJugador;
 
         void Awake() =>
-            Etiqueta.Crear(texto, transform, transform.position, color, tamano.x, tamano.y, letraMaxima, mirarJugador, transform.forward);
+            Etiqueta.Crear(texto, transform, transform.position, color, tamano.x, tamano.y, letraMaxima, mirarJugador, transform.forward, placa: true);
 
         void OnDrawGizmos()
         {

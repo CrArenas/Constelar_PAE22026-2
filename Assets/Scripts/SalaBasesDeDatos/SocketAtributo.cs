@@ -29,13 +29,13 @@ namespace TeatroCelestial.BasesDeDatos
         public TipoDato TipoEsperado => tipoEsperado;
 
         /// <summary>
-        /// Pone encima del hueco el nombre de la columna y su tipo, de cara a <paramref name="frente"/>.
-        /// Va por delante de los barrotes de la estantería para que no lo tapen los separadores.
+        /// Pone encima del hueco el nombre de la columna y su tipo, siempre de cara al jugador.
+        /// Va por delante de los barrotes (hacia <paramref name="frente"/>) para que no lo tapen los separadores.
         /// </summary>
         public void CrearRotulo(Vector3 frente, float ancho, Color color)
         {
             Etiqueta.Crear($"{nombreColumna}\n<size=70%>{tipoEsperado}</size>", transform.parent,
-                transform.position + Vector3.up * 0.16f + frente * 0.5f, color, ancho, 0.16f, 0.6f, haciaDonde: frente);
+                transform.position + Vector3.up * 0.16f + frente * 0.5f, color, ancho, 0.16f, 0.6f, mirarJugador: true, placa: true);
         }
 
         public bool Acepta(FichaAtributo ficha) => ficha != null && ficha.Tipo == tipoEsperado;
