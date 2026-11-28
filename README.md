@@ -1,4 +1,6 @@
-# Teatro Celestial
+# Observatorio ASI
+
+*Explora · construye · conecta.* (Nombre interno del proyecto y del código: Teatro Celestial.)
 
 Aplicación de realidad virtual educativa para la **Práctica Académica Especial (PAE) 2026-2**, Administración de Sistemas Informáticos, Universidad Nacional de Colombia, sede Manizales.
 
@@ -18,6 +20,8 @@ El jugador entra a un **teatro celestial** (el lobby) con cinco portales. Cada p
 - Teatro a escala natural (unos 40 m de diámetro), con planetario y cúpula estrellada.
 - Al entrar en el portal rojo, la pantalla funde a negro y se carga la sala.
 - Música ambiental continua: no se corta al cambiar de escena.
+- Título «OBSERVATORIO ASI» sobre el planetario y el nombre de cada portal sobre su dintel (el rojo: «BASES DE DATOS I»; los demás: «PRÓXIMAMENTE»).
+- Al abrir la aplicación aparece un panel de bienvenida (qué es, cómo moverse, cómo reabrir las instrucciones). Solo la primera vez por sesión.
 
 ### Sala de Bases de Datos I (`Assets/Scenes/Sala_BasesDeDatos.unity`)
 Teatro-biblioteca circular de 24 m bajo una cúpula. El estudiante construye con las manos el **modelo relacional de un sistema de biblioteca**:
@@ -33,12 +37,13 @@ Antes de cada fase aparece un **panel explicativo** frente al jugador. Tiene una
 2. **Fase 1 · Tablas y atributos.**
    - El cofre del centro guarda una ficha por cada tipo de dato que falta. Cada una tiene un contador de huecos pendientes (×N).
    - La forma de cada ficha delata su tipo: cubo = INT, prisma = VARCHAR, disco = DATE, moneda = BOOLEAN, cilindro = DECIMAL y llave dorada = PRIMARY KEY.
+   - Cada estantería muestra arriba el nombre de su tabla, y cada hueco el nombre de su columna y su tipo (p. ej. `titulo · VARCHAR`). En el cofre, cada ficha muestra su tipo y cuántas faltan.
    - Cada hueco de una tabla solo acepta su tipo. Si la ficha no corresponde, rebota con un destello rojo, sonido y vibración del control.
    - Al completar una tabla, se enciende su tótem y aparece su estrella en la cúpula.
 3. **Fase 2 · Relaciones.**
    - Se lleva el conector **FK** de una tabla al conector **PK** de otra.
    - Si la relación es correcta, aparece un **puente de luz cian** con pata de gallo en el lado "muchos" y se enciende su línea en la constelación.
-   - Si es incorrecta, el puente sale rojo, se parte y cae, y un aviso explica el error. Por ejemplo: la relación N:M debe pasar por LIBRO_AUTOR, o la FK está del lado equivocado.
+   - Si es incorrecta, el puente sale rojo, se parte y cae. Luego la pantalla parpadea, el jugador reaparece en el centro de la sala mirando a las tablas y una ventana explica la corrección según el error: relación N:M directa (debe pasar por LIBRO_AUTOR), FK del lado equivocado, o tablas que no se relacionan.
 4. **Fase 3 · Cierre.**
    - La constelación de la cúpula (el diagrama E-R) queda completa.
    - El telón se abre y los reflectores iluminan el escenario.
@@ -80,6 +85,7 @@ Las dos escenas están en *Build Settings*, con el lobby primero.
 | Subir o bajar la cabeza | Q / E |
 | Agarrar | Grip del control simulado (ver la ayuda del simulador) |
 | Presionar botones de los paneles | Apuntar con el rayo y usar el gatillo |
+| Volver a ver las instrucciones | **H** (en el visor: botón de menú del control izquierdo) |
 
 En el visor, la locomoción es con el joystick izquierdo, y para agarrar se usa el grip o la mano.
 
@@ -113,6 +119,8 @@ Packages/dev.ameye.linework-lite/   Free Outline (embebido)
 | `ScreenFader` | Fundido a negro pegado a la cámara (compatible con single-pass instanced). |
 | `PortalTeleport`, `CambioEscena` | Viaje entre escenas con fundido. |
 | `PanelInstruccion`, `FaseInstruccion` | Panel de explicación por fase (contenido en ScriptableObjects). |
+| `ReabrirInstrucciones`, `Bienvenida` | Vuelve a mostrar la última explicación con el botón de menú (o H); muestra la bienvenida al abrir la app. |
+| `Rotulo` | Texto fijo de la escena (nombres de portales, título). |
 | `Resaltable` | Activa el contorno de Free Outline mediante la capa de renderizado `Resaltado`. |
 | `GuiaEspacial` | Faro que señala a dónde ir. |
 | `BloqueoAgarre` | Permite o bloquea que la mano agarre algo, sin sacarlo de un socket. |
@@ -120,7 +128,7 @@ Packages/dev.ameye.linework-lite/   Free Outline (embebido)
 | `ConfiguracionLocomocion`, `AplicarLocomocion` | Velocidad de movimiento única para todo el juego. |
 | `LocomocionTecladoSimulador` | En el simulador, WASD maneja la locomoción real en vez de la cabeza. Solo PC. |
 | `MusicaAmbiente` | Música continua entre escenas. |
-| `AvisoFlotante`, `MirarJugador`, `Animaciones` | Utilidades de presentación. |
+| `Etiqueta`, `MirarJugador`, `Animaciones` | Utilidades de presentación (rótulos de texto en el mundo, orientación hacia el jugador, apariciones). |
 
 **`SalaBasesDeDatos/`**
 
@@ -134,11 +142,12 @@ Packages/dev.ameye.linework-lite/   Free Outline (embebido)
 | `Celebracion` | Telón y reflectores del cierre. |
 
 ### Cómo editar el contenido sin código
-- **Textos e imágenes de los paneles:** `Assets/Scripts/SalaBasesDeDatos/Instrucciones/*.asset`.
+- **Textos e imágenes de los paneles:** `Assets/Scripts/SalaBasesDeDatos/Instrucciones/*.asset`. Las ventanas de corrección (`Correccion_*.asset`) admiten `{origen}` y `{destino}`.
+- **Nombres de columnas:** campo *Nombre Columna* de cada hueco (`SocketAtributo`) en la escena.
 - **Velocidad del jugador:** `Assets/Settings/ConfiguracionLocomocion.asset`.
 - **Grosor y color del resaltado:** `Assets/Settings/ResaltadoOutline.asset`.
 - **Sonidos:** reemplaza el `.wav` en `Assets/Audio/BasesDeDatos/` conservando el nombre.
-- **Punto de reaparición entre fases:** objeto `PuntoInicio` en la escena de la sala.
+- **Punto de reaparición entre fases:** objeto `PuntoInicio` en la escena de la sala. Tras un error de relación: objeto `PuntoCentro`.
 
 ---
 
