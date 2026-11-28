@@ -282,6 +282,55 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5516487406859467972, guid: 45e0f06c750176947862c10346226439, type: 3}
   m_PrefabInstance: {fileID: 87744853}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &285980102
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 285980103}
+  - component: {fileID: 285980104}
+  m_Layer: 0
+  m_Name: Rotulo Portal 1 - Rojo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &285980103
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 285980102}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.51242274, z: -0, w: 0.85873336}
+  m_LocalPosition: {x: 17.712936, y: 9.444128, z: -18.92264}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 383069256}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &285980104
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 285980102}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea9704ad15d24614cb9d06ad12607be0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TeatroCelestial.Rotulo
+  texto: BASES DE DATOS I
+  color: {r: 0.91, g: 0.76, b: 0.42, a: 1}
+  tamano: {x: 3.6, y: 0.7}
+  letraMaxima: 7
+  mirarJugador: 0
 --- !u!1 &293455668
 GameObject:
   m_ObjectHideFlags: 0
@@ -514,6 +563,43 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &383069255
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 383069256}
+  m_Layer: 0
+  m_Name: Rotulos
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &383069256
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 383069255}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 285980103}
+  - {fileID: 1552465500}
+  - {fileID: 1523712283}
+  - {fileID: 1708834547}
+  - {fileID: 725405267}
+  - {fileID: 2036330612}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &425001471
 GameObject:
   m_ObjectHideFlags: 0
@@ -964,6 +1050,67 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 538342941}
   m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &555136059
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 555136062}
+  - component: {fileID: 555136061}
+  - component: {fileID: 555136060}
+  m_Layer: 0
+  m_Name: Instrucciones
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &555136060
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 555136059}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d47b33c7ff4268042bb7663905b71cc1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TeatroCelestial.ReabrirInstrucciones
+  panel: {fileID: 1782877595}
+--- !u!114 &555136061
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 555136059}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c1f21f0dc2a52848a12944eceb48f29, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TeatroCelestial.Bienvenida
+  panel: {fileID: 1782877595}
+  bienvenida: {fileID: 11400000, guid: cdc1afa3ba91f7a45a998d1279215655, type: 2}
+  espera: 1
+--- !u!4 &555136062
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 555136059}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &610590590
 GameObject:
   m_ObjectHideFlags: 0
@@ -1089,6 +1236,55 @@ Transform:
   - {fileID: 1876135311}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &725405266
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 725405267}
+  - component: {fileID: 725405268}
+  m_Layer: 0
+  m_Name: Rotulo Portal 5 - Azul
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &725405267
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 725405266}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.5123814, z: -0, w: 0.85875803}
+  m_LocalPosition: {x: -13.417979, y: 9.444132, z: -18.952562}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 383069256}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &725405268
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 725405266}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea9704ad15d24614cb9d06ad12607be0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TeatroCelestial.Rotulo
+  texto: "PR\xD3XIMAMENTE"
+  color: {r: 0.72, g: 0.7, b: 0.9, a: 1}
+  tamano: {x: 3.6, y: 0.7}
+  letraMaxima: 5
+  mirarJugador: 0
 --- !u!4 &981515223 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5120581071140405389, guid: 9f86c1f174bbb244b92cfd47bcf936dd, type: 3}
@@ -1686,7 +1882,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2243020122246761220, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 40
+      value: 44.7
       objectReference: {fileID: 0}
     - target: {fileID: 2243020122246761220, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -1850,7 +2046,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4750419575382347206, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 40
+      value: 44.7
       objectReference: {fileID: 0}
     - target: {fileID: 4750419575382347206, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -2219,6 +2415,104 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3907679614406300944, guid: 13c990b8270c70b4c9f196019286028c, type: 3}
   m_PrefabInstance: {fileID: 1512464266}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1523712282
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1523712283}
+  - component: {fileID: 1523712284}
+  m_Layer: 0
+  m_Name: Rotulo Portal 3 - Morado
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1523712283
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1523712282}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.00018148293, z: -0, w: 1}
+  m_LocalPosition: {x: 2.1638477, y: 9.444128, z: -27.49023}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 383069256}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1523712284
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1523712282}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea9704ad15d24614cb9d06ad12607be0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TeatroCelestial.Rotulo
+  texto: "PR\xD3XIMAMENTE"
+  color: {r: 0.72, g: 0.7, b: 0.9, a: 1}
+  tamano: {x: 3.6, y: 0.7}
+  letraMaxima: 5
+  mirarJugador: 0
+--- !u!1 &1552465499
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1552465500}
+  - component: {fileID: 1552465501}
+  m_Layer: 0
+  m_Name: Rotulo Portal 2 - Amarillo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1552465500
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1552465499}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.2637714, z: -0, w: 0.96458524}
+  m_LocalPosition: {x: 10.760852, y: 9.444128, z: -25.073332}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 383069256}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1552465501
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1552465499}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea9704ad15d24614cb9d06ad12607be0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TeatroCelestial.Rotulo
+  texto: "PR\xD3XIMAMENTE"
+  color: {r: 0.72, g: 0.7, b: 0.9, a: 1}
+  tamano: {x: 3.6, y: 0.7}
+  letraMaxima: 5
+  mirarJugador: 0
 --- !u!1 &1699994242
 GameObject:
   m_ObjectHideFlags: 0
@@ -2252,6 +2546,423 @@ Transform:
   - {fileID: 470634421}
   m_Father: {fileID: 643692914}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1708834546
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1708834547}
+  - component: {fileID: 1708834548}
+  m_Layer: 0
+  m_Name: Rotulo Portal 4 - Verde
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1708834547
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1708834546}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.26368612, z: -0, w: 0.96460855}
+  m_LocalPosition: {x: -6.757163, y: 9.444127, z: -25.650154}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 383069256}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1708834548
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1708834546}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea9704ad15d24614cb9d06ad12607be0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TeatroCelestial.Rotulo
+  texto: "PR\xD3XIMAMENTE"
+  color: {r: 0.72, g: 0.7, b: 0.9, a: 1}
+  tamano: {x: 3.6, y: 0.7}
+  letraMaxima: 5
+  mirarJugador: 0
+--- !u!1001 &1782877594
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 85209844240161308, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 85209844240161308, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 85209844240161308, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 85209844240161308, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 85209844240161308, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 85209844240161308, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 85209844240161308, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 1600
+      objectReference: {fileID: 0}
+    - target: {fileID: 85209844240161308, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 900
+      objectReference: {fileID: 0}
+    - target: {fileID: 85209844240161308, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 85209844240161308, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 85209844240161308, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 85209844240161308, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 85209844240161308, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 85209844240161308, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 85209844240161308, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 85209844240161308, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 85209844240161308, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 85209844240161308, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 85209844240161308, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 85209844240161308, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 512302233625710050, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 512302233625710050, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 512302233625710050, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 512302233625710050, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 512302233625710050, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 512302233625710050, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 702988547995159939, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4294304591
+      objectReference: {fileID: 0}
+    - target: {fileID: 702988547995159939, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
+    - target: {fileID: 1476651904086587573, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4294304591
+      objectReference: {fileID: 0}
+    - target: {fileID: 1476651904086587573, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
+    - target: {fileID: 1551844118332609550, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4294438118
+      objectReference: {fileID: 0}
+    - target: {fileID: 1551844118332609550, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
+    - target: {fileID: 1827354645808694842, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4294438118
+      objectReference: {fileID: 0}
+    - target: {fileID: 1827354645808694842, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
+    - target: {fileID: 2282188660356545687, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4294304591
+      objectReference: {fileID: 0}
+    - target: {fileID: 2282188660356545687, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
+    - target: {fileID: 2392414137012840726, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2392414137012840726, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2392414137012840726, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2392414137012840726, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2392414137012840726, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2392414137012840726, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4195495862388530213, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4195495862388530213, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4195495862388530213, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4195495862388530213, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4195495862388530213, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4195495862388530213, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4333503106810703586, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4333503106810703586, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4333503106810703586, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4333503106810703586, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4333503106810703586, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4333503106810703586, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5341506138430192715, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5341506138430192715, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5341506138430192715, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5341506138430192715, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5341506138430192715, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5341506138430192715, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5666493726768752384, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5666493726768752384, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5666493726768752384, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5666493726768752384, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5666493726768752384, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5666493726768752384, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5831188739933670991, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4285186792
+      objectReference: {fileID: 0}
+    - target: {fileID: 5831188739933670991, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
+    - target: {fileID: 6189414597467542654, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6189414597467542654, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6189414597467542654, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6189414597467542654, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6189414597467542654, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6189414597467542654, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6595754430147018373, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_Name
+      value: PanelInstruccion
+      objectReference: {fileID: 0}
+    - target: {fileID: 6691620141217091217, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4294304591
+      objectReference: {fileID: 0}
+    - target: {fileID: 6691620141217091217, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
+    - target: {fileID: 7512429226900939613, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7512429226900939613, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7512429226900939613, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7512429226900939613, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7512429226900939613, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7512429226900939613, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8267363960338427193, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4294438118
+      objectReference: {fileID: 0}
+    - target: {fileID: 8267363960338427193, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
+    - target: {fileID: 8954678862945258208, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+      propertyPath: m_AdditionalShaderChannelsFlag
+      value: 25
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+--- !u!114 &1782877595 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3079352979888118555, guid: 2284fc2f600e9e144bc67dccbaa537ee, type: 3}
+  m_PrefabInstance: {fileID: 1782877594}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f69432dfbd9c174a884599bd7fb6d4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TeatroCelestial.PanelInstruccion
 --- !u!1 &1810781699
 GameObject:
   m_ObjectHideFlags: 0
@@ -2501,6 +3212,56 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1994845867}
   m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &2036330611
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2036330612}
+  - component: {fileID: 2036330613}
+  m_Layer: 0
+  m_Name: Titulo Observatorio ASI
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2036330612
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2036330611}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 2.1718256, y: 10.2, z: -10.541508}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 383069256}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2036330613
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2036330611}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea9704ad15d24614cb9d06ad12607be0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TeatroCelestial.Rotulo
+  texto: "OBSERVATORIO ASI\n<size=45%><color=#BFE9FF>Explora \xB7 construye \xB7
+    conecta</color></size>"
+  color: {r: 0.91, g: 0.76, b: 0.42, a: 1}
+  tamano: {x: 14, y: 3.2}
+  letraMaxima: 16
+  mirarJugador: 0
 --- !u!1001 &2065826292
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2667,3 +3428,6 @@ SceneRoots:
   - {fileID: 643692914}
   - {fileID: 356942182}
   - {fileID: 1077744874}
+  - {fileID: 1782877594}
+  - {fileID: 555136062}
+  - {fileID: 383069256}
