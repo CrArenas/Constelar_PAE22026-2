@@ -3,7 +3,32 @@ guid: 8f5c56e2edf25624e86ae6a846a7b8c1
 ModelImporter:
   serializedVersion: 24300
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Antique Bible Book
+    second: {fileID: 2100000, guid: 0eb343cbd1ff7554582abf146f626a80, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Cover book-01
+    second: {fileID: 2100000, guid: ef5d098a07cc9a44a914807141d25987, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Cover book-02
+    second: {fileID: 2100000, guid: d10d3d0b80852314b8dd56b487c774b7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Cover book-03
+    second: {fileID: 2100000, guid: 4a9cd52485ac9e942b11a3606d639558, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: paper
+    second: {fileID: 2100000, guid: 3880f08c0197f7941b89cf583c1b4eec, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
