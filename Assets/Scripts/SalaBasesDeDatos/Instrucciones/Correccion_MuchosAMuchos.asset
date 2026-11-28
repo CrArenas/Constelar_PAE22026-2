@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f7a457d9a26d0144a32a7aa2622a881, type: 3}
+  m_Name: Correccion_MuchosAMuchos
+  m_EditorClassIdentifier: Assembly-CSharp::TeatroCelestial.FaseInstruccion
+  etiqueta: "FASE 2 \xB7 CORRECCI\xD3N"
+  titulo: LIBRO y AUTOR no se conectan directo
+  imagen: {fileID: 21300000, guid: 3b8af69c04e0ede41a2613167af733ee, type: 3}
+  encabezadoQueHacer: "Qu\xE9 vas a hacer"
+  queHacer: "Conectaste {origen} con {destino}. Un libro puede tener varios autores
+    y un autor puede escribir varios libros: es una relaci\xF3n muchos a muchos (N:M).
+    Lleva un conector desde LIBRO_AUTOR hasta LIBRO y otro desde LIBRO_AUTOR hasta
+    AUTOR."
+  encabezadoAnalogia: "Imag\xEDnalo as\xED"
+  analogia: "Piensa en la hoja de cr\xE9ditos de la biblioteca: cada rengl\xF3n dice
+    \xABeste libro \u2013 este autor\xBB. Esa hoja es la que une a los dos; no hay
+    un hilo directo entre la estanter\xEDa de libros y la de autores."
+  encabezadoBasesDeDatos: En bases de datos
+  enBasesDeDatos: "Una relaci\xF3n N:M no cabe en una sola llave for\xE1nea. Se resuelve
+    con una TABLA INTERMEDIA (LIBRO_AUTOR) que guarda id_libro e id_autor: son dos
+    relaciones 1:N, una hacia cada tabla."
+  textoBoton: Intentar de nuevo

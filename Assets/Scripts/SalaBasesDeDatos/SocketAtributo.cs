@@ -8,11 +8,14 @@ namespace TeatroCelestial.BasesDeDatos
 {
     /// <summary>
     /// Hueco de una columna: solo acepta (y solo previsualiza) fichas de su tipo de dato.
+    /// Encima lleva un rótulo con el nombre de la columna y su tipo.
     /// </summary>
     public class SocketAtributo : XRSocketInteractor
     {
         [Header("Reto")]
         [SerializeField] TipoDato tipoEsperado;
+        [Tooltip("Nombre de la columna, p. ej. id_libro o fecha_prestamo. Se muestra encima del hueco.")]
+        [SerializeField] string nombreColumna;
         [SerializeField] Renderer indicador;
         [SerializeField] Color colorError = new Color(1f, 0.15f, 0.1f);
         [SerializeField] AudioClip sonidoAcierto;
@@ -24,6 +27,16 @@ namespace TeatroCelestial.BasesDeDatos
         Coroutine destello;
 
         public TipoDato TipoEsperado => tipoEsperado;
+
+        /// <summary>
+        /// Pone encima del hueco el nombre de la columna y su tipo, de cara a <paramref name="frente"/>.
+        /// Va por delante de los barrotes de la estantería para que no lo tapen los separadores.
+        /// </summary>
+        public void CrearRotulo(Vector3 frente, float ancho, Color color)
+        {
+            Etiqueta.Crear($"{nombreColumna}\n<size=70%>{tipoEsperado}</size>", transform.parent,
+                transform.position + Vector3.up * 0.16f + frente * 0.5f, color, ancho, 0.16f, 0.6f, haciaDonde: frente);
+        }
 
         public bool Acepta(FichaAtributo ficha) => ficha != null && ficha.Tipo == tipoEsperado;
 

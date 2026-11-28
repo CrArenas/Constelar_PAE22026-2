@@ -11,11 +11,12 @@ namespace TeatroCelestial.BasesDeDatos
     /// <summary>
     /// Orden de la sala: reto → Fase 1 (tablas) → Fase 2 (relaciones) → Fase 3 (cierre y resumen).
     /// Cada fase empieza cuando el jugador presiona el botón del panel. Durante el juego guía al jugador:
-    /// resalta lo que puede agarrar y, mientras sostiene algo, a dónde llevarlo.
+    /// resalta lo que puede agarrar y, mientras sostiene algo, a dónde llevarlo. Si conecta mal una relación,
+    /// parpadea, lo lleva al centro de la sala y le explica la corrección en el panel.
     /// </summary>
     public class FlujoSala : MonoBehaviour
     {
-        enum Fase { Intro, Tablas, Relaciones, Cierre }
+        enum Fase { Intro, Tablas, Relaciones, Correccion, Cierre }
 
         [Header("Escena")]
         [SerializeField] PanelInstruccion panel;
@@ -27,6 +28,8 @@ namespace TeatroCelestial.BasesDeDatos
         [SerializeField] Transform puntoTablas;
         [Tooltip("Entrada de la sala: al cambiar de fase el jugador parpadea y reaparece aquí, mirando al escenario.")]
         [SerializeField] Transform puntoInicio;
+        [Tooltip("Centro de la sala: tras una relación equivocada el jugador parpadea y reaparece aquí, mirando a las tablas.")]
+        [SerializeField] Transform puntoCentro;
         [SerializeField] string escenaLobby = "SampleScene";
         [Header("Paneles")]
         [SerializeField] FaseInstruccion introReto;
@@ -34,6 +37,13 @@ namespace TeatroCelestial.BasesDeDatos
         [SerializeField] FaseInstruccion faseRelaciones;
         [Tooltip("Admite {tiempo}, {fichas} y {relaciones} en el texto de «Qué vas a hacer».")]
         [SerializeField] FaseInstruccion cierre;
+        [Header("Correcciones de la Fase 2")]
+        [Tooltip("Admiten {origen} (tabla de donde salió el conector) y {destino} (tabla donde se soltó) en todos los textos.")]
+        [SerializeField] FaseInstruccion correccionMuchosAMuchos;
+        [SerializeField] FaseInstruccion correccionAlReves;
+        [SerializeField] FaseInstruccion correccionSinRelacion;
+        [Tooltip("Tiempo para ver caer el puente roto antes del parpadeo.")]
+        [SerializeField] float esperaCorreccion = 1.2f;
         [Tooltip("Espera tras llegar a la sala (deja terminar el fundido de entrada).")]
         [SerializeField] float esperaInicial = 1f;
 
@@ -51,7 +61,7 @@ namespace TeatroCelestial.BasesDeDatos
                 t.CambioEstado += _ => RevisarTablas();
             foreach (var s in FindObjectsByType<SocketAtributo>(FindObjectsSortMode.None))
                 s.Rechazo += () => erroresFichas++;
-            relaciones.Fallo += () => erroresRelaciones++;
+            relaciones.Fallo += (error, origen, destino) => StartCoroutine(Corregir(error, origen, destino));
             relaciones.Completado += () => StartCoroutine(Cerrar());
             inventario.Cambio += ActualizarGuia;
 
@@ -90,11 +100,11 @@ namespace TeatroCelestial.BasesDeDatos
             // Las tablas ya están bien: las fichas quedan fijas para que no se desarmen en la Fase 2.
             inventario.Permitir(false);
             ActualizarGuia();
-            StartCoroutine(PasarDeFase(() => panel.Mostrar(faseRelaciones, EmpezarFaseRelaciones)));
+            StartCoroutine(Parpadear(puntoInicio, () => panel.Mostrar(faseRelaciones, EmpezarFaseRelaciones)));
         }
 
-        /// <summary>Parpadeo: funde a negro, lleva al jugador a la entrada mirando al escenario y vuelve a abrir.</summary>
-        IEnumerator PasarDeFase(System.Action alAparecer)
+        /// <summary>Parpadeo: funde a negro, lleva al jugador a <paramref name="destino"/> mirando hacia su frente y vuelve a abrir.</summary>
+        IEnumerator Parpadear(Transform destino, System.Action alAparecer)
         {
             var origen = FindAnyObjectByType<XROrigin>();
             var cam = Camera.main;
@@ -105,8 +115,8 @@ namespace TeatroCelestial.BasesDeDatos
             var cc = origen.GetComponent<CharacterController>();
             if (cc != null)
                 cc.enabled = false;
-            origen.MatchOriginUpCameraForward(Vector3.up, puntoInicio.forward);
-            origen.MoveCameraToWorldLocation(puntoInicio.position + Vector3.up * origen.CameraInOriginSpaceHeight);
+            origen.MatchOriginUpCameraForward(Vector3.up, destino.forward);
+            origen.MoveCameraToWorldLocation(destino.position + Vector3.up * origen.CameraInOriginSpaceHeight);
             if (cc != null)
                 cc.enabled = true;
 
@@ -123,12 +133,41 @@ namespace TeatroCelestial.BasesDeDatos
             ActualizarGuia();
         }
 
+        IEnumerator Corregir(RetoRelaciones.Error error, TablaReto origen, TablaReto destino)
+        {
+            erroresRelaciones++;
+            // Un segundo conector soltado mal mientras ya se prepara una corrección cuenta, pero no repite el parpadeo.
+            if (fase == Fase.Correccion)
+                yield break;
+            fase = Fase.Correccion;
+            Permitir<ClavijaFK>(false);
+            ActualizarGuia();
+            yield return new WaitForSeconds(esperaCorreccion);
+
+            var plantilla = error switch
+            {
+                RetoRelaciones.Error.MuchosAMuchos => correccionMuchosAMuchos,
+                RetoRelaciones.Error.AlReves => correccionAlReves,
+                _ => correccionSinRelacion
+            };
+            var correccion = Instantiate(plantilla);
+            string Rellenar(string texto) => texto
+                .Replace("{origen}", origen.NombreTabla)
+                .Replace("{destino}", destino.NombreTabla);
+            correccion.titulo = Rellenar(plantilla.titulo);
+            correccion.queHacer = Rellenar(plantilla.queHacer);
+            correccion.analogia = Rellenar(plantilla.analogia);
+            correccion.enBasesDeDatos = Rellenar(plantilla.enBasesDeDatos);
+
+            yield return Parpadear(puntoCentro, () => panel.Mostrar(correccion, EmpezarFaseRelaciones));
+        }
+
         IEnumerator Cerrar()
         {
             fase = Fase.Cierre;
             Permitir<ClavijaFK>(false);
             ActualizarGuia();
-            yield return PasarDeFase(() => { });
+            yield return Parpadear(puntoInicio, () => { });
             yield return celebracion.Iniciar();
 
             var resumen = Instantiate(cierre);

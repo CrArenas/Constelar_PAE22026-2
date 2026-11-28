@@ -6,11 +6,21 @@ namespace TeatroCelestial.BasesDeDatos
 {
     /// <summary>
     /// Reglas de la Fase 2: qué llaves foráneas son correctas, qué pasa al acertar (puente cian y línea en la
-    /// constelación) y al fallar (puente roto y explicación). La relación N:M LIBRO↔AUTOR se rechaza siempre:
-    /// hay que pasar por LIBRO_AUTOR.
+    /// constelación) y al fallar (puente roto y el tipo de error, para que la sala muestre la corrección).
+    /// La relación N:M LIBRO↔AUTOR se rechaza siempre: hay que pasar por LIBRO_AUTOR.
     /// </summary>
     public class RetoRelaciones : MonoBehaviour
     {
+        public enum Error
+        {
+            /// <summary>Conectó directo las dos tablas de una relación N:M.</summary>
+            MuchosAMuchos,
+            /// <summary>La relación existe, pero la llave foránea salió del lado «uno».</summary>
+            AlReves,
+            /// <summary>Las dos tablas no se relacionan en este modelo.</summary>
+            SinRelacion
+        }
+
         [Serializable]
         public class Relacion
         {
@@ -29,12 +39,12 @@ namespace TeatroCelestial.BasesDeDatos
         [Header("Aspecto")]
         [SerializeField] Material materialValido;
         [SerializeField] Material materialInvalido;
-        [SerializeField] Color colorAviso = new Color(1f, 0.72f, 0.66f);
         [SerializeField] AudioClip sonidoAcierto;
         [SerializeField] AudioClip sonidoError;
 
         public event Action Completado;
-        public event Action Fallo;
+        /// <summary>Conexión equivocada: tipo de error, tabla de donde salió el conector y tabla donde se soltó.</summary>
+        public event Action<Error, TablaReto, TablaReto> Fallo;
 
         public bool Terminado => relaciones.All(r => r.hecha);
 
@@ -54,17 +64,20 @@ namespace TeatroCelestial.BasesDeDatos
             Destroy(clavija.gameObject);
 
             var relacion = relaciones.FirstOrDefault(r => r.conFK == origen && r.conPK == destino);
-            string error = relacion == null ? Explicar(origen, destino)
-                : relacion.hecha ? "Esa relación ya está construida."
-                : null;
-
-            if (error != null)
+            if (relacion != null && relacion.hecha)
             {
-                PuenteLuz.CrearRoto(desde, hasta, materialInvalido, transform);
-                AvisoFlotante.Mostrar(error, PuenteLuz.PuntoArco(desde, hasta, 0.5f) + Vector3.up * 0.5f, colorAviso);
+                // Ya estaba construida: no es un error de modelado, el conector solo desaparece.
                 clavija.Vibrar();
                 Reproducir(sonidoError, hasta);
-                Fallo?.Invoke();
+                return;
+            }
+
+            if (relacion == null)
+            {
+                PuenteLuz.CrearRoto(desde, hasta, materialInvalido, transform);
+                clavija.Vibrar();
+                Reproducir(sonidoError, hasta);
+                Fallo?.Invoke(Clasificar(origen, destino), origen, destino);
                 return;
             }
 
@@ -81,15 +94,13 @@ namespace TeatroCelestial.BasesDeDatos
                 Completado?.Invoke();
         }
 
-        string Explicar(TablaReto origen, TablaReto destino)
+        Error Clasificar(TablaReto origen, TablaReto destino)
         {
             if ((origen == libro && destino == autor) || (origen == autor && destino == libro))
-                return "Un libro tiene varios autores y un autor escribe varios libros (N:M).\nNo se conectan directo: pasa por la tabla intermedia LIBRO_AUTOR.";
-
+                return Error.MuchosAMuchos;
             if (relaciones.Any(r => r.conFK == destino && r.conPK == origen))
-                return $"Al revés: la llave foránea va en el lado «muchos».\nLleva el conector desde {destino.NombreTabla} hasta {origen.NombreTabla}.";
-
-            return $"{origen.NombreTabla} y {destino.NombreTabla} no se relacionan directamente en este modelo.";
+                return Error.AlReves;
+            return Error.SinRelacion;
         }
 
         static void Reproducir(AudioClip clip, Vector3 donde)

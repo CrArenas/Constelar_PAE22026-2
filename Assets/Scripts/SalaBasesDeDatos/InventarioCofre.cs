@@ -63,22 +63,8 @@ namespace TeatroCelestial.BasesDeDatos
 
         void Start() => Recalcular();
 
-        TextMeshPro CrearContador(Vector3 posicion)
-        {
-            var go = new GameObject("Contador");
-            go.transform.SetParent(transform, true);
-            go.transform.position = posicion;
-            go.AddComponent<MirarJugador>();
-            var t = go.AddComponent<TextMeshPro>();
-            t.fontSize = 0.7f;
-            t.fontStyle = FontStyles.Bold;
-            t.alignment = TextAlignmentOptions.Center;
-            t.color = colorContador;
-            t.outlineWidth = 0.25f;
-            t.outlineColor = new Color32(11, 20, 48, 255);
-            t.rectTransform.sizeDelta = new Vector2(0.3f, 0.15f);
-            return t;
-        }
+        TextMeshPro CrearContador(Vector3 posicion) =>
+            Etiqueta.Crear("", transform, posicion, colorContador, 0.22f, 0.07f, 0.45f, mirarJugador: true);
 
         /// <summary>Habilita o bloquea agarrar fichas (incluidas las que se repongan después).</summary>
         public void Permitir(bool valor)
@@ -146,6 +132,9 @@ namespace TeatroCelestial.BasesDeDatos
 
         void Recalcular()
         {
+            // Al descargar la sala, XRI suelta las fichas de los huecos: no hay nada que reponer ni guiar.
+            if (!gameObject.scene.isLoaded)
+                return;
             var fichas = FindObjectsByType<FichaAtributo>(FindObjectsSortMode.None);
             foreach (var r in ranuras)
             {
@@ -168,7 +157,7 @@ namespace TeatroCelestial.BasesDeDatos
                     Destroy(r.ficha.gameObject);
                     r.ficha = null;
                 }
-                r.contador.text = vacios > 0 ? "×" + vacios : "";
+                r.contador.text = vacios > 0 ? $"{r.tipo} ×{vacios}" : "";
             }
             Cambio?.Invoke();
         }

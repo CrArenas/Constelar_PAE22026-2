@@ -3901,6 +3901,7 @@ MonoBehaviour:
   m_FixedScale: {x: 1, y: 1, z: 1}
   m_TargetBoundsSize: {x: 1, y: 1, z: 1}
   tipoEsperado: 4
+  nombreColumna: precio
   indicador: {fileID: 8317611}
   colorError: {r: 1, g: 0.15, b: 0.1, a: 1}
   sonidoAcierto: {fileID: 8300000, guid: 80baeaaa3ad538a4892e52e56da98e72, type: 3}
@@ -4136,11 +4137,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2243020122246761220, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 0
+      value: 61.4
       objectReference: {fileID: 0}
     - target: {fileID: 2243020122246761220, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 40
+      value: 44.7
       objectReference: {fileID: 0}
     - target: {fileID: 2243020122246761220, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -4156,7 +4157,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2243020122508800755, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 0
+      value: 35.73
       objectReference: {fileID: 0}
     - target: {fileID: 2243020122508800755, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       propertyPath: m_AnchoredPosition.x
@@ -4184,7 +4185,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2243020122894124685, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 0
+      value: 39.07
       objectReference: {fileID: 0}
     - target: {fileID: 2243020122894124685, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       propertyPath: m_AnchoredPosition.x
@@ -4212,7 +4213,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4750419573833148750, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 0
+      value: 32.34
       objectReference: {fileID: 0}
     - target: {fileID: 4750419573833148750, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       propertyPath: m_AnchoredPosition.x
@@ -4248,7 +4249,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4750419574852684551, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 0
+      value: 34.8
       objectReference: {fileID: 0}
     - target: {fileID: 4750419574852684551, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       propertyPath: m_AnchoredPosition.x
@@ -4276,11 +4277,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4750419575382347206, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 0
+      value: 61.4
       objectReference: {fileID: 0}
     - target: {fileID: 4750419575382347206, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 40
+      value: 44.7
       objectReference: {fileID: 0}
     - target: {fileID: 4750419575382347206, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -4304,7 +4305,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4750419575962273167, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 0
+      value: 35.73
       objectReference: {fileID: 0}
     - target: {fileID: 4750419575962273167, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       propertyPath: m_AnchoredPosition.x
@@ -5143,6 +5144,7 @@ MonoBehaviour:
   m_FixedScale: {x: 1, y: 1, z: 1}
   m_TargetBoundsSize: {x: 1, y: 1, z: 1}
   tipoEsperado: 2
+  nombreColumna: fecha_devolucion
   indicador: {fileID: 8317546}
   colorError: {r: 1, g: 0.15, b: 0.1, a: 1}
   sonidoAcierto: {fileID: 8300000, guid: 80baeaaa3ad538a4892e52e56da98e72, type: 3}
@@ -5919,6 +5921,7 @@ MonoBehaviour:
   m_FixedScale: {x: 1, y: 1, z: 1}
   m_TargetBoundsSize: {x: 1, y: 1, z: 1}
   tipoEsperado: 1
+  nombreColumna: nombre
   indicador: {fileID: 8317655}
   colorError: {r: 1, g: 0.15, b: 0.1, a: 1}
   sonidoAcierto: {fileID: 8300000, guid: 80baeaaa3ad538a4892e52e56da98e72, type: 3}
@@ -6799,6 +6802,7 @@ MonoBehaviour:
   m_FixedScale: {x: 1, y: 1, z: 1}
   m_TargetBoundsSize: {x: 1, y: 1, z: 1}
   tipoEsperado: 1
+  nombreColumna: correo
   indicador: {fileID: 8317513}
   colorError: {r: 1, g: 0.15, b: 0.1, a: 1}
   sonidoAcierto: {fileID: 8300000, guid: 80baeaaa3ad538a4892e52e56da98e72, type: 3}
@@ -7776,6 +7780,7 @@ MonoBehaviour:
   m_FixedScale: {x: 1, y: 1, z: 1}
   m_TargetBoundsSize: {x: 1, y: 1, z: 1}
   tipoEsperado: 0
+  nombreColumna: id_libro
   indicador: {fileID: 8317550}
   colorError: {r: 1, g: 0.15, b: 0.1, a: 1}
   sonidoAcierto: {fileID: 8300000, guid: 80baeaaa3ad538a4892e52e56da98e72, type: 3}
@@ -8017,6 +8022,7 @@ MonoBehaviour:
   m_FixedScale: {x: 1, y: 1, z: 1}
   m_TargetBoundsSize: {x: 1, y: 1, z: 1}
   tipoEsperado: 1
+  nombreColumna: nombre
   indicador: {fileID: 8317515}
   colorError: {r: 1, g: 0.15, b: 0.1, a: 1}
   sonidoAcierto: {fileID: 8300000, guid: 80baeaaa3ad538a4892e52e56da98e72, type: 3}
@@ -8253,6 +8259,7 @@ MonoBehaviour:
   m_FixedScale: {x: 1, y: 1, z: 1}
   m_TargetBoundsSize: {x: 1, y: 1, z: 1}
   tipoEsperado: 3
+  nombreColumna: disponible
   indicador: {fileID: 8317609}
   colorError: {r: 1, g: 0.15, b: 0.1, a: 1}
   sonidoAcierto: {fileID: 8300000, guid: 80baeaaa3ad538a4892e52e56da98e72, type: 3}
@@ -8903,6 +8910,7 @@ MonoBehaviour:
   m_FixedScale: {x: 1, y: 1, z: 1}
   m_TargetBoundsSize: {x: 1, y: 1, z: 1}
   tipoEsperado: 5
+  nombreColumna: id_prestamo
   indicador: {fileID: 8317554}
   colorError: {r: 1, g: 0.15, b: 0.1, a: 1}
   sonidoAcierto: {fileID: 8300000, guid: 80baeaaa3ad538a4892e52e56da98e72, type: 3}
@@ -9012,6 +9020,7 @@ MonoBehaviour:
   m_FixedScale: {x: 1, y: 1, z: 1}
   m_TargetBoundsSize: {x: 1, y: 1, z: 1}
   tipoEsperado: 5
+  nombreColumna: id_autor
   indicador: {fileID: 8317657}
   colorError: {r: 1, g: 0.15, b: 0.1, a: 1}
   sonidoAcierto: {fileID: 8300000, guid: 80baeaaa3ad538a4892e52e56da98e72, type: 3}
@@ -9143,6 +9152,7 @@ MonoBehaviour:
   m_FixedScale: {x: 1, y: 1, z: 1}
   m_TargetBoundsSize: {x: 1, y: 1, z: 1}
   tipoEsperado: 5
+  nombreColumna: id_libro
   indicador: {fileID: 8317617}
   colorError: {r: 1, g: 0.15, b: 0.1, a: 1}
   sonidoAcierto: {fileID: 8300000, guid: 80baeaaa3ad538a4892e52e56da98e72, type: 3}
@@ -9827,6 +9837,7 @@ MonoBehaviour:
   m_FixedScale: {x: 1, y: 1, z: 1}
   m_TargetBoundsSize: {x: 1, y: 1, z: 1}
   tipoEsperado: 0
+  nombreColumna: id_autor
   indicador: {fileID: 8317587}
   colorError: {r: 1, g: 0.15, b: 0.1, a: 1}
   sonidoAcierto: {fileID: 8300000, guid: 80baeaaa3ad538a4892e52e56da98e72, type: 3}
@@ -10125,6 +10136,9 @@ MonoBehaviour:
   - {fileID: 8317544}
   colorTotem: {r: 0.6, g: 2.6999998, b: 3, a: 3}
   sonidoCompleta: {fileID: 8300000, guid: 1a2724a644c17254dbc72e89d89d3d1a, type: 3}
+  centro: {fileID: 1608659131}
+  colorNombre: {r: 0.91, g: 0.76, b: 0.42, a: 1}
+  colorColumnas: {r: 0.75, g: 0.95, b: 1, a: 1}
 --- !u!64 &884532026
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -11104,6 +11118,9 @@ MonoBehaviour:
   - {fileID: 8317509}
   colorTotem: {r: 0.6, g: 2.6999998, b: 3, a: 3}
   sonidoCompleta: {fileID: 8300000, guid: 1a2724a644c17254dbc72e89d89d3d1a, type: 3}
+  centro: {fileID: 1608659131}
+  colorNombre: {r: 0.91, g: 0.76, b: 0.42, a: 1}
+  colorColumnas: {r: 0.75, g: 0.95, b: 1, a: 1}
 --- !u!114 &987427261
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12527,11 +12544,16 @@ MonoBehaviour:
   puntoCofre: {fileID: 1608659131}
   puntoTablas: {fileID: 9482795}
   puntoInicio: {fileID: 232347302}
+  puntoCentro: {fileID: 1529217493}
   escenaLobby: SampleScene
   introReto: {fileID: 11400000, guid: 8c62176caf3df6a4f95a76b809593330, type: 2}
   faseTablas: {fileID: 11400000, guid: ed70008dc718b2e428827e37d73ad7a7, type: 2}
   faseRelaciones: {fileID: 11400000, guid: 2c4fa5410f8805a4380831c5a905c3e2, type: 2}
   cierre: {fileID: 11400000, guid: df82a6f4e6da47d48be11cfc6cab912f, type: 2}
+  correccionMuchosAMuchos: {fileID: 11400000, guid: 4b0911679980202478deae0b44db55ad, type: 2}
+  correccionAlReves: {fileID: 11400000, guid: 00babac49ff164f44bc61028ad3b7570, type: 2}
+  correccionSinRelacion: {fileID: 11400000, guid: 06d0f17e531f6864c9790f6c28b6825e, type: 2}
+  esperaCorreccion: 1.2
   esperaInicial: 1
 --- !u!4 &1164140317
 Transform:
@@ -13484,6 +13506,7 @@ MonoBehaviour:
   m_FixedScale: {x: 1, y: 1, z: 1}
   m_TargetBoundsSize: {x: 1, y: 1, z: 1}
   tipoEsperado: 2
+  nombreColumna: fecha_prestamo
   indicador: {fileID: 8317548}
   colorError: {r: 1, g: 0.15, b: 0.1, a: 1}
   sonidoAcierto: {fileID: 8300000, guid: 80baeaaa3ad538a4892e52e56da98e72, type: 3}
@@ -13853,6 +13876,7 @@ MonoBehaviour:
   m_FixedScale: {x: 1, y: 1, z: 1}
   m_TargetBoundsSize: {x: 1, y: 1, z: 1}
   tipoEsperado: 3
+  nombreColumna: activo
   indicador: {fileID: 8317511}
   colorError: {r: 1, g: 0.15, b: 0.1, a: 1}
   sonidoAcierto: {fileID: 8300000, guid: 80baeaaa3ad538a4892e52e56da98e72, type: 3}
@@ -13940,6 +13964,7 @@ MonoBehaviour:
   m_FixedScale: {x: 1, y: 1, z: 1}
   m_TargetBoundsSize: {x: 1, y: 1, z: 1}
   tipoEsperado: 0
+  nombreColumna: id_usuario
   indicador: {fileID: 8317552}
   colorError: {r: 1, g: 0.15, b: 0.1, a: 1}
   sonidoAcierto: {fileID: 8300000, guid: 80baeaaa3ad538a4892e52e56da98e72, type: 3}
@@ -14046,7 +14071,6 @@ MonoBehaviour:
   autor: {fileID: 1604802650}
   materialValido: {fileID: 2100000, guid: 677d1681924caf240aecd5c25b0d4e2c, type: 2}
   materialInvalido: {fileID: 2100000, guid: 1012eb9ff019e2a4e954ee304ca1c5dc, type: 2}
-  colorAviso: {r: 1, g: 0.72, b: 0.66, a: 1}
   sonidoAcierto: {fileID: 8300000, guid: 6cd30a6360f31f648a9a29c82594141f, type: 3}
   sonidoError: {fileID: 8300000, guid: 7f103ea4a438c2d42a1d44ba8c206c7b, type: 3}
 --- !u!4 &1399898539
@@ -14113,6 +14137,7 @@ MonoBehaviour:
   m_FixedScale: {x: 1, y: 1, z: 1}
   m_TargetBoundsSize: {x: 1, y: 1, z: 1}
   tipoEsperado: 2
+  nombreColumna: fecha_nacimiento
   indicador: {fileID: 8317651}
   colorError: {r: 1, g: 0.15, b: 0.1, a: 1}
   sonidoAcierto: {fileID: 8300000, guid: 80baeaaa3ad538a4892e52e56da98e72, type: 3}
@@ -14844,6 +14869,37 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 2310538524710610448, guid: 8f5c56e2edf25624e86ae6a846a7b8c1, type: 3}
+--- !u!1 &1529217492
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1529217493}
+  m_Layer: 0
+  m_Name: PuntoCentro
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1529217493
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1529217492}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
+  m_LocalPosition: {x: 0, y: 0.5, z: 1.6}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!64 &1544079927
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -15257,6 +15313,9 @@ MonoBehaviour:
   - {fileID: 8317649}
   colorTotem: {r: 0.6, g: 2.6999998, b: 3, a: 3}
   sonidoCompleta: {fileID: 8300000, guid: 1a2724a644c17254dbc72e89d89d3d1a, type: 3}
+  centro: {fileID: 1608659131}
+  colorNombre: {r: 0.91, g: 0.76, b: 0.42, a: 1}
+  colorColumnas: {r: 0.75, g: 0.95, b: 1, a: 1}
 --- !u!4 &1608659130 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -1266320070369468732, guid: 8f5c56e2edf25624e86ae6a846a7b8c1, type: 3}
@@ -15573,6 +15632,7 @@ MonoBehaviour:
   m_FixedScale: {x: 1, y: 1, z: 1}
   m_TargetBoundsSize: {x: 1, y: 1, z: 1}
   tipoEsperado: 1
+  nombreColumna: titulo
   indicador: {fileID: 8317615}
   colorError: {r: 1, g: 0.15, b: 0.1, a: 1}
   sonidoAcierto: {fileID: 8300000, guid: 80baeaaa3ad538a4892e52e56da98e72, type: 3}
@@ -15629,6 +15689,9 @@ MonoBehaviour:
   - {fileID: 8317607}
   colorTotem: {r: 0.6, g: 2.6999998, b: 3, a: 3}
   sonidoCompleta: {fileID: 8300000, guid: 1a2724a644c17254dbc72e89d89d3d1a, type: 3}
+  centro: {fileID: 1608659131}
+  colorNombre: {r: 0.91, g: 0.76, b: 0.42, a: 1}
+  colorColumnas: {r: 0.75, g: 0.95, b: 1, a: 1}
 --- !u!114 &1666487711
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15897,6 +15960,7 @@ MonoBehaviour:
   m_FixedScale: {x: 1, y: 1, z: 1}
   m_TargetBoundsSize: {x: 1, y: 1, z: 1}
   tipoEsperado: 0
+  nombreColumna: id_libro
   indicador: {fileID: 8317589}
   colorError: {r: 1, g: 0.15, b: 0.1, a: 1}
   sonidoAcierto: {fileID: 8300000, guid: 80baeaaa3ad538a4892e52e56da98e72, type: 3}
@@ -16721,6 +16785,51 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 3163171260390484736, guid: 8f5c56e2edf25624e86ae6a846a7b8c1, type: 3}
+--- !u!1 &1809573489
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1809573491}
+  - component: {fileID: 1809573490}
+  m_Layer: 0
+  m_Name: ReabrirInstrucciones
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1809573490
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1809573489}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d47b33c7ff4268042bb7663905b71cc1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TeatroCelestial.ReabrirInstrucciones
+  panel: {fileID: 162374854}
+--- !u!4 &1809573491
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1809573489}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!64 &1828651546
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -17183,6 +17292,7 @@ MonoBehaviour:
   m_FixedScale: {x: 1, y: 1, z: 1}
   m_TargetBoundsSize: {x: 1, y: 1, z: 1}
   tipoEsperado: 1
+  nombreColumna: nacionalidad
   indicador: {fileID: 8317653}
   colorError: {r: 1, g: 0.15, b: 0.1, a: 1}
   sonidoAcierto: {fileID: 8300000, guid: 80baeaaa3ad538a4892e52e56da98e72, type: 3}
@@ -18140,6 +18250,7 @@ MonoBehaviour:
   m_FixedScale: {x: 1, y: 1, z: 1}
   m_TargetBoundsSize: {x: 1, y: 1, z: 1}
   tipoEsperado: 5
+  nombreColumna: id_usuario
   indicador: {fileID: 8317517}
   colorError: {r: 1, g: 0.15, b: 0.1, a: 1}
   sonidoAcierto: {fileID: 8300000, guid: 80baeaaa3ad538a4892e52e56da98e72, type: 3}
@@ -18227,6 +18338,7 @@ MonoBehaviour:
   m_FixedScale: {x: 1, y: 1, z: 1}
   m_TargetBoundsSize: {x: 1, y: 1, z: 1}
   tipoEsperado: 2
+  nombreColumna: fecha_publicacion
   indicador: {fileID: 8317613}
   colorError: {r: 1, g: 0.15, b: 0.1, a: 1}
   sonidoAcierto: {fileID: 8300000, guid: 80baeaaa3ad538a4892e52e56da98e72, type: 3}
@@ -18304,6 +18416,9 @@ MonoBehaviour:
   totem: []
   colorTotem: {r: 0.6, g: 2.6999998, b: 3, a: 3}
   sonidoCompleta: {fileID: 8300000, guid: 1a2724a644c17254dbc72e89d89d3d1a, type: 3}
+  centro: {fileID: 1608659131}
+  colorNombre: {r: 0.91, g: 0.76, b: 0.42, a: 1}
+  colorColumnas: {r: 0.75, g: 0.95, b: 1, a: 1}
 --- !u!64 &2097571156
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -18541,3 +18656,5 @@ SceneRoots:
   - {fileID: 1010290843}
   - {fileID: 232347302}
   - {fileID: 2057893084}
+  - {fileID: 1529217493}
+  - {fileID: 1809573491}

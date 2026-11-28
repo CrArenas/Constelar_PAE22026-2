@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f7a457d9a26d0144a32a7aa2622a881, type: 3}
+  m_Name: Correccion_SinRelacion
+  m_EditorClassIdentifier: Assembly-CSharp::TeatroCelestial.FaseInstruccion
+  etiqueta: "FASE 2 \xB7 CORRECCI\xD3N"
+  titulo: Estas tablas no se relacionan
+  imagen: {fileID: 21300000, guid: 4353e10273bb02541901821fa32b9a6c, type: 3}
+  encabezadoQueHacer: "Qu\xE9 vas a hacer"
+  queHacer: "{origen} y {destino} no tienen una relaci\xF3n directa en este modelo.
+    F\xEDjate en qu\xE9 columnas id_\u2026 guarda cada tabla: un conector va desde
+    la tabla que guarda la llave for\xE1nea hasta la tabla due\xF1a de esa llave
+    primaria."
+  encabezadoAnalogia: "Imag\xEDnalo as\xED"
+  analogia: "Un hilo entre dos estanter\xEDas solo tiene sentido si una ficha de
+    una menciona a la otra, como el ticket de pr\xE9stamo que anota el n\xFAmero
+    del carnet y el c\xF3digo del libro."
+  encabezadoBasesDeDatos: En bases de datos
+  enBasesDeDatos: "Una LLAVE FOR\xC1NEA es una columna que guarda el valor de la
+    llave primaria de otra tabla. Si ninguna de las dos tablas guarda el id de la
+    otra, no hay relaci\xF3n directa entre ellas."
+  textoBoton: Intentar de nuevo
