@@ -9,6 +9,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using UnityEngine.XR.Interaction.Toolkit;
+using UnityEngine.XR.Interaction.Toolkit.Inputs;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
@@ -439,6 +440,11 @@ namespace TeatroCelestial.Demo
             cortina = cabeza.Find("Fade Quad")?.gameObject;
             sonidoFundido = fader != null ? (AudioClip)CampoSonido.GetValue(fader) : null;
 
+            // Sin cambio de modalidad: si el simulador alterna entre controles y manos, apaga el
+            // interactor con el que se recogen los secretos.
+            var modalidad = FindAnyObjectByType<XRInputModalityManager>();
+            if (modalidad != null)
+                modalidad.enabled = false;
             // El recorrido mueve al jugador: sin locomoción, gravedad ni colisiones del cuerpo.
             var locomocion = origen.transform.Find("Locomotion");
             if (locomocion != null)
