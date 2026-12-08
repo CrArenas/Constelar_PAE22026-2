@@ -4,6 +4,8 @@
 
 Constelar es una aplicación de realidad virtual para aprender asignaturas de Administración de Sistemas Informáticos (Universidad Nacional de Colombia, sede Manizales) resolviendo retos con las manos. Este manual explica cómo usarla, tanto en el visor como en el computador.
 
+Acompaña a este manual el video *Recorrido Constelar* (6 min 47 s), que muestra una partida completa vista por el jugador: del lobby a la Sala de Bases de Datos I, las tres fases del reto, los cinco secretos y el regreso al lobby.
+
 ---
 
 ## 1. Qué necesitas
