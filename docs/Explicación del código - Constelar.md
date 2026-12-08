@@ -6,7 +6,7 @@ Este documento recorre el código de `Assets/Scripts/`: qué hace cada script, c
 
 ## 1. Convenciones
 
-- **Namespaces:** `TeatroCelestial` para Core y `TeatroCelestial.BasesDeDatos` para la sala. *Teatro Celestial* es el nombre interno del proyecto; la aplicación se llama Constelar.
+- **Namespaces:** `TeatroCelestial` para Core, `TeatroCelestial.BasesDeDatos` para la sala y `TeatroCelestial.Demo` para el recorrido del video. *Teatro Celestial* es el nombre interno del proyecto; la aplicación se llama Constelar.
 - **Idioma:** las clases, los campos y los comentarios están en español, igual que el dominio (tablas, fichas, relaciones).
 - **Configuración en el inspector:** los parámetros de cada componente son campos `[SerializeField]` con `[Tooltip]`. Los datos de un reto (columnas, tipos, relaciones válidas) se editan en la escena, no en el código.
 - **Comunicación por eventos:** los objetos del reto avisan con eventos de C# (`CambioEstado`, `Rechazo`, `Fallo`, `Completado`, `Cambio`), y `FlujoSala` los escucha. Así la lógica de cada objeto no depende del flujo.
@@ -136,7 +136,25 @@ Este documento recorre el código de `Assets/Scripts/`: qué hace cada script, c
 
 ---
 
-## 4. Diagrama de dependencias
+## 4. Demo: el recorrido automático
+
+`RecorridoAutomatico` (`Assets/Scripts/Demo/`) juega la partida completa para grabar el video del recorrido. No pertenece a ninguna escena: `Iniciar()` crea el objeto con `DontDestroyOnLoad` y sobrevive al cruce de portales. Cómo se graba está en el *Manual técnico*, 5.5.
+
+**Un guion de corrutinas.** `Start` encadena `Lobby`, `Sala` y `Regreso`. Cada paso es una corrutina corta (`FaseTablas`, `FaseRelaciones`, `ApuntarPuente`, `BuscarSecretos`) hecha con unas pocas acciones: `Caminar`, `MirarDurante`, `LeerPanel`, `Volar`, `Conexion` y `Recoger`.
+
+**Cuerpo y mirada separados del guion.** Las corrutinas solo fijan un objetivo de posición (`objetivo`) y un punto al que mirar (`mirada`). `LateUpdate` lleva la cámara hasta ahí: la posición con `SmoothDamp`, la altura con su propio suavizado (para las escaleras) y la dirección con `SmoothDampAngle` sobre el giro y la inclinación. Luego coloca el rig con `MatchOriginUpCameraForward` y `MoveCameraToWorldLocation`. Como esto ocurre cada cuadro, después de la lógica del juego, también anula las reubicaciones de `FlujoSala.Parpadear` antes de que se vean.
+
+**Caminar.** `Caminar` recorre una lista de puntos a 1,3 m/s y saca la altura del suelo con un rayo hacia abajo. `Rodear` y `Arco` generan los puntos para ir alrededor del cofre o por el pasillo de la sala sin atravesar nada.
+
+**Lo que se sostiene.** Lo que está en la mano se coloca en `LateUpdate`, después de mover la cámara, en un punto fijo respecto de la cabeza (`ManoLocal`). Por eso no tiembla al girar. La clase tiene `[DefaultExecutionOrder(-50)]` para que la placa de `FichaAtributo`, que sigue a la ficha en su propio `LateUpdate`, se actualice después. `Volar` interpola entre dos funciones de posición (del cofre a la mano, de la mano al hueco), así que el destino puede moverse durante el vuelo.
+
+**Interacción sin manos.** Agarrar una ficha invoca su evento `selectEntered` en vez de seleccionarla por el `XRInteractionManager`. Así aparece la explicación, pero XRI no intenta mover la ficha. Encajarla sí pasa por el manager (`SelectEnter` del hueco), igual que los secretos y el hover del puente.
+
+**Fuera de cuadro.** `Preparar` apaga los renderers del rig, los rayos (`*LineVisual`, `*CurveVisual`), los tooltips de los controles y el HUD del simulador. `OcultarFundido` desactiva el *quad* del `ScreenFader` y silencia su sonido mientras se está en la sala, y los restaura antes del portal de regreso.
+
+---
+
+## 5. Diagrama de dependencias
 
 ```
                   ┌───────────── Core ─────────────┐
@@ -151,13 +169,16 @@ FlujoSala ──────▶ PanelInstruccion · GuiaEspacial · Resaltable
    └──▶ Celebracion
 
 PortalTeleport ──▶ CambioEscena ──▶ ScreenFader
+
+RecorridoAutomatico (Demo) ──▶ PanelInstruccion · ScreenFader · FichaAtributo · SocketAtributo
+                               ClavijaFK · RetoRelaciones · InfoAlApuntar · Secreto
 ```
 
 Las flechas indican «usa o escucha a». Core nunca depende de la sala.
 
 ---
 
-## 5. Cómo extender
+## 6. Cómo extender
 
 | Quiero… | Dónde |
 |---|---|

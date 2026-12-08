@@ -17,7 +17,8 @@ Este documento describe cómo está construida Constelar, cómo se instala, comp
 | Plataforma objetivo | Android (Meta Quest): IL2CPP, ARM64, API mínima y objetivo 34 |
 | Prueba en PC | XR Interaction Simulator (muestra de XRI 3.5.1) |
 | Contorno de resaltado | Free Outline / Linework Lite, embebido en `Packages/dev.ameye.linework-lite` |
-| Lenguaje | C# (namespaces `TeatroCelestial` y `TeatroCelestial.BasesDeDatos`) |
+| Grabación de video | Unity Recorder 5.1.8 (`com.unity.recorder`), solo en el editor |
+| Lenguaje | C# (namespaces `TeatroCelestial`, `TeatroCelestial.BasesDeDatos` y `TeatroCelestial.Demo`) |
 | Repositorio | `CrArenas/PAE2026-2`, rama `main` |
 
 ---
@@ -32,12 +33,13 @@ SampleScene (lobby)  ──portal rojo──▶  Sala_BasesDeDatos
         └──── portal dorado o botón final ────┘
 ```
 
-El código está dividido en dos capas:
+El código está dividido en dos capas, más una carpeta de apoyo para grabar el video:
 
 | Capa | Carpeta | Contenido |
 |---|---|---|
 | **Core** | `Assets/Scripts/Core/` | Piezas reutilizables en cualquier sala: fundidos, portales, paneles de instrucciones, rótulos, resaltado, faro guía, locomoción, música, información al apuntar y secretos. **No depende de ninguna sala.** |
 | **Sala** | `Assets/Scripts/SalaBasesDeDatos/` | Reglas y mecánicas propias de Bases de Datos I: fichas tipadas, huecos, tablas, conectores FK/PK, puentes de luz, cofre y el flujo de fases. Depende de Core. |
+| **Demo** | `Assets/Scripts/Demo/` | `RecorridoAutomatico`: juega la partida completa sola para grabar el video del recorrido (ver 5.5). No está en ninguna escena y nada del juego depende de ella. |
 
 **Contenido sin código.** Los textos de los paneles son *ScriptableObjects* (`FaseInstruccion`). Los ajustes de juego son *assets* (`ConfiguracionLocomocion`). Los datos del reto (nombres de columna, tipos y relaciones válidas) se editan en el inspector de la escena.
 
@@ -62,9 +64,10 @@ Assets/
 ├─ Scenes/                 SampleScene (lobby) · Sala_BasesDeDatos
 ├─ Scripts/
 │  ├─ Core/                Piezas reutilizables
+│  ├─ Demo/                Recorrido automático para el video
 │  ├─ Lobby/Instrucciones/ Panel de bienvenida
 │  └─ SalaBasesDeDatos/    Mecánicas de la sala + Instrucciones/ (paneles)
-├─ Models/                 Teatro (lobby) · BasesDeDatos (sala y kits)
+├─ Models/                 Teatro (lobby) · BasesDeDatos (sala, kits y la malla corregida del cofre)
 ├─ Prefabs/                Portales · UI/PanelInstruccion
 ├─ Audio/                  BasesDeDatos (efectos) · Portales (zumbido y cruce) · Musica
 ├─ Textures/               Instrucciones · Libros · Portales (vistas previas)
@@ -138,6 +141,25 @@ Cada portal activo tiene un `PortalTeleport` con:
 
 **Para regenerar una vista previa,** captura la sala en Play desde la entrada, con el panel y el rig ocultos, en formato vertical (768 × 1024), y reemplaza el PNG conservando su nombre.
 
+### 5.5 Grabar el video del recorrido
+
+El video *Recorrido Constelar* que acompaña al manual de usuario se graba en el editor, sin visor. Lo produce `RecorridoAutomatico` (`Assets/Scripts/Demo/`), que juega una partida completa como lo haría un jugador:
+
+- Camina por rutas que siguen el suelo (incluidas las escaleras del lobby y las gradas de la sala) y gira la cabeza con suavizado. No hay cortes de cámara.
+- Lee cada panel y presiona su botón. Trae cada ficha del cofre a la mano, la sostiene mientras se lee su explicación y la encaja; la primera pasa antes por un hueco equivocado.
+- Conecta las relaciones siguiendo el conector con la mirada: primero el error LIBRO → AUTOR y su corrección, después las válidas. Apunta un puente para mostrar su placa.
+- Recoge los cinco secretos, cierra el reto y vuelve al lobby por el portal dorado.
+- Oculta las manos, los rayos y las ayudas del simulador. En la sala apaga la imagen y el sonido de los parpadeos entre fases, así que solo se ven los fundidos al cruzar un portal.
+
+**Para grabarlo:**
+
+1. Abre `SampleScene` y entra en Play.
+2. Inicia una grabación con Unity Recorder: *Movie*, MP4, 1920 × 1080, 30 fps constantes y audio activado. Con la tasa constante, el video sale fluido aunque el editor vaya lento.
+3. Llama a `TeatroCelestial.Demo.RecorridoAutomatico.Iniciar()` desde el editor. No hay un menú para hacerlo: el recorrido se lanza con código, por ejemplo desde una herramienta de automatización del editor.
+4. El paso en curso se escribe en `Temp/recorrido_estado.txt`. Cuando diga `fin` (unos 7 minutos), sal de Play para cerrar el archivo.
+
+Las rutas usan las posiciones de esta versión de las escenas (entrada, atril, globo, gradas, secretos). Si se mueven esos objetos, revisa los puntos en `RecorridoAutomatico`.
+
 ---
 
 ## 6. Cómo añadir una sala nueva
@@ -164,6 +186,7 @@ Cada portal activo tiene un `PortalTeleport` con:
 | Magic Effects Pack (partículas de los portales) | Hovl Studio. |
 | Deep Space Skybox Pack | Cielo del lobby. |
 | Rig XR | Unity VR Template y Starter Assets de XRI. |
+| Unity Recorder | Unity Technologies. Se usa solo para grabar el video. |
 
 ---
 
@@ -173,6 +196,7 @@ Cada portal activo tiene un `PortalTeleport` con:
 - **No actives la instanciación automática del simulador.** Si el simulador pasa entre escenas, conserva la cámara y los controles del lobby, y en la sala los controles quedan pegados a la cámara.
 - **No edites escenas en Play Mode:** los cambios se pierden.
 - **Componentes de interacción creados en tiempo de juego.** Si se añade un `XRSimpleInteractable` con `AddComponent` y se le suscribe un listener en `Awake`, en el editor el listener puede perderse. Por eso `InfoAlApuntar` y `Secreto` *heredan* de `XRSimpleInteractable` y sobrescriben `OnHoverEntered` y `OnSelectEntered`, en vez de escuchar sus eventos.
+- **Caras superpuestas en los modelos importados (z-fighting).** Si dos caras de materiales distintos quedan en el mismo plano, la superficie titila al moverse. Le pasaba al cuerpo del cofre de la Fase 1: las bandas de latón coincidían con la madera en los costados, la tapa y la base. La escena usa `Assets/Models/BasesDeDatos/UTL_Cofre_Cuerpo_SinParpadeo.asset`, una copia de la malla con las caras de latón 3 mm hacia afuera; el `MeshCollider` sigue usando la malla del FBX. Si se corrige el modelo en Blender y se reexporta, se puede volver a la malla del FBX y borrar ese asset.
 - **Archivos que Unity reescribe solo:** `Assets/Settings/Project Configuration/SampleScene.scenetemplate`, `Assets/XR/Settings/OpenXRPackageSettings.asset` y, a veces, los materiales `MAT_Libro*.mat`. Son cambios del editor.
 - **Rendimiento en Quest:** cada portal añade cuatro sistemas de partículas y una fuente de audio. Evita sumar luces en tiempo real a los cristales o a los portales.
 - **Pendiente:** pruebas en el visor y con estudiantes. Lo táctil (agarre, rebote, vibración) se ha validado sobre todo por código y en el simulador.
