@@ -35,7 +35,7 @@ namespace TeatroCelestial.BasesDeDatos
         [SerializeField] FaseInstruccion introReto;
         [SerializeField] FaseInstruccion faseTablas;
         [SerializeField] FaseInstruccion faseRelaciones;
-        [Tooltip("Admite {tiempo}, {fichas} y {relaciones} en el texto de «Qué vas a hacer».")]
+        [Tooltip("Admite {tiempo}, {fichas}, {relaciones}, {secretos} y {logro} en el texto de «Qué vas a hacer».")]
         [SerializeField] FaseInstruccion cierre;
         [Header("Correcciones de la Fase 2")]
         [Tooltip("Admiten {origen} (tabla de donde salió el conector) y {destino} (tabla donde se soltó) en todos los textos.")]
@@ -175,7 +175,11 @@ namespace TeatroCelestial.BasesDeDatos
             resumen.queHacer = cierre.queHacer
                 .Replace("{tiempo}", $"{(int)(t / 60)} min {(int)(t % 60):00} s")
                 .Replace("{fichas}", erroresFichas.ToString())
-                .Replace("{relaciones}", erroresRelaciones.ToString());
+                .Replace("{relaciones}", erroresRelaciones.ToString())
+                .Replace("{secretos}", $"{Secreto.Recogidos} de {Secreto.Total}")
+                .Replace("{logro}", Secreto.Total > 0 && Secreto.Recogidos == Secreto.Total
+                    ? "¡Logro desbloqueado: Explorador estelar! Encontraste todos los secretos."
+                    : "Aún quedan cristales escondidos en la sala: explórala la próxima vez.");
             panel.Mostrar(resumen, () => StartCoroutine(CambioEscena.Ir(escenaLobby)));
         }
 

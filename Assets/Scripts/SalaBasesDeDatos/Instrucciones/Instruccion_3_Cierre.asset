@@ -21,7 +21,11 @@ MonoBehaviour:
     Fichas en el hueco equivocado: {fichas}
 
     Relaciones
-    mal conectadas: {relaciones}'
+    mal conectadas: {relaciones}
+
+    Secretos encontrados: {secretos}
+
+    {logro}'
   encabezadoAnalogia: Lo que construiste
   analogia: "Cinco estanter\xEDas ordenadas y unidas por puentes de luz: ahora cada
     pr\xE9stamo lleva directo a su usuario y a su libro, sin copiar sus datos."
