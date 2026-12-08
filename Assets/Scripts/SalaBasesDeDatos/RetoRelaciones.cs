@@ -29,6 +29,8 @@ namespace TeatroCelestial.BasesDeDatos
             [Tooltip("Tabla cuya llave primaria es referenciada (lado «uno»).")]
             public TablaReto conPK;
             public GameObject lineaConstelacion;
+            [Tooltip("Línea extra en la placa que sale al apuntar el puente (p. ej. que es la mitad de una N:M).")]
+            public string nota;
             [NonSerialized] public bool hecha;
         }
 
@@ -82,7 +84,7 @@ namespace TeatroCelestial.BasesDeDatos
             }
 
             relacion.hecha = true;
-            PuenteLuz.CrearValido(desde, hasta, materialValido, transform);
+            PuenteLuz.CrearValido(desde, hasta, materialValido, transform, Describir(relacion));
             if (relacion.lineaConstelacion != null)
             {
                 relacion.lineaConstelacion.SetActive(true);
@@ -92,6 +94,17 @@ namespace TeatroCelestial.BasesDeDatos
 
             if (Terminado)
                 Completado?.Invoke();
+        }
+
+        /// <summary>Texto de la placa del puente: tipo de relación, cardinalidad y qué significa.</summary>
+        static string Describir(Relacion r)
+        {
+            string uno = r.conPK.NombreTabla, muchos = r.conFK.NombreTabla;
+            var texto = $"RELACIÓN 1:N\n<size=55%><color=#E8F4FF>{uno} (1) ── (N) {muchos}\n" +
+                        $"Cada fila de {muchos} apunta a una sola de {uno};\nuna fila de {uno} puede tener muchas en {muchos}.";
+            if (!string.IsNullOrWhiteSpace(r.nota))
+                texto += "\n<color=#4FE3F5>" + r.nota + "</color>";
+            return texto + "</color></size>";
         }
 
         Error Clasificar(TablaReto origen, TablaReto destino)

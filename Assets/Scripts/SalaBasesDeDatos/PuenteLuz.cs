@@ -41,8 +41,11 @@ namespace TeatroCelestial.BasesDeDatos
             return lr;
         }
 
-        /// <summary>Puente permanente. <paramref name="muchos"/> es el extremo de la tabla con la FK.</summary>
-        public static GameObject CrearValido(Vector3 muchos, Vector3 uno, Material material, Transform padre)
+        /// <summary>
+        /// Puente permanente. <paramref name="muchos"/> es el extremo de la tabla con la FK.
+        /// Al apuntarlo con el rayo muestra <paramref name="info"/> (qué relación es).
+        /// </summary>
+        public static GameObject CrearValido(Vector3 muchos, Vector3 uno, Material material, Transform padre, string info)
         {
             var raiz = new GameObject("Puente " + muchos + "→" + uno);
             raiz.transform.SetParent(padre, true);
@@ -61,8 +64,27 @@ namespace TeatroCelestial.BasesDeDatos
             pata.positionCount = 5;
             pata.SetPositions(new[] { muchos + lateral * 0.1f, baseP, muchos, baseP, muchos - lateral * 0.1f });
 
+            AgregarInfo(raiz, muchos, uno, info);
             raiz.AddComponent<Encendido>();
             return raiz;
+        }
+
+        /// <summary>Colisionadores a lo largo del arco para que el rayo pueda apuntarlo, y la placa que se ve al hacerlo.</summary>
+        static void AgregarInfo(GameObject raiz, Vector3 a, Vector3 b, string info)
+        {
+            const int Tramos = 8;
+            for (int i = 0; i < Tramos; i++)
+            {
+                var p0 = PuntoArco(a, b, i / (float)Tramos);
+                var p1 = PuntoArco(a, b, (i + 1) / (float)Tramos);
+                var tramo = new GameObject("Tramo " + i);
+                tramo.transform.SetParent(raiz.transform, false);
+                tramo.transform.SetPositionAndRotation((p0 + p1) * 0.5f, Quaternion.FromToRotation(Vector3.up, p1 - p0));
+                var col = tramo.AddComponent<CapsuleCollider>();
+                col.radius = 0.06f;
+                col.height = Vector3.Distance(p0, p1) + col.radius * 2f;
+            }
+            raiz.AddComponent<InfoAlApuntar>().Configurar(info, PuntoArco(a, b, 0.5f) + Vector3.up * 0.3f);
         }
 
         public static void CrearRoto(Vector3 a, Vector3 b, Material material, Transform padre)
