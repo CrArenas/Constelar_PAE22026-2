@@ -1,11 +1,5 @@
 # Constelar
 
-*Aprende uniendo estrellas.*
-
-> La aplicación se llama **Constelar** (antes *Teatro Celestial*). El repositorio es `Constelar_PAE22026-2`; el código conserva el nombre interno en sus namespaces (`TeatroCelestial`, `TeatroCelestial.BasesDeDatos`, `TeatroCelestial.Demo`).
-
-Manuales en [`docs/`](docs/): **Manual de usuario**, **Manual técnico** y **Explicación del código**, en Markdown y PDF. `python docs/exportar_pdf.py` regenera los PDF, con un índice enlazado al inicio y marcadores de navegación. Al manual de usuario lo acompaña el video *Recorrido Constelar* (6 min 49 s), una partida completa vista por el jugador.
-
 Aplicación de realidad virtual educativa para la **Práctica Académica Especial (PAE) 2026-2**, Administración de Sistemas Informáticos, Universidad Nacional de Colombia, sede Manizales.
 
 El jugador entra a un **teatro celestial** (el lobby) con cinco portales. Cada portal lleva a una sala dedicada a una asignatura, donde se aprende un tema "con las manos", mediante retos gamificados. Hoy está construida la primera sala: **Bases de Datos I – El Archivo Estelar**.
