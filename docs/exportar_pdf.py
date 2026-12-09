@@ -35,6 +35,10 @@ pre code { background: none; color: inherit; padding: 0; }
 blockquote { border-left: 4px solid #e8c26b; background: #fbf6e8; margin: 10px 0; padding: 6px 12px; }
 img { display: block; max-width: 75%; max-height: 95mm; margin: 10px auto; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
 hr { border: none; border-top: 1px solid #d5dbe8; margin: 18px 0; }
+nav.indice { background: #f4f7fc; border: 1px solid #c9d1e3; border-radius: 6px; padding: 8px 16px; margin: 14px 0; page-break-inside: avoid; }
+nav.indice .titulo { color: #0b1430; font-weight: 600; margin: 4px 0 6px; font-size: 13pt; }
+nav.indice ul { margin: 0; padding-left: 4px; list-style: none; }
+nav.indice a { color: #22305a; text-decoration: none; }
 """
 
 
@@ -46,7 +50,12 @@ def navegador():
 
 
 def exportar(md: pathlib.Path, exe: str):
-    cuerpo = markdown.markdown(md.read_text(encoding="utf-8"), extensions=["tables", "fenced_code"])
+    conversor = markdown.Markdown(extensions=["tables", "fenced_code", "toc"],
+                                  extension_configs={"toc": {"toc_depth": "2-2"}})
+    cuerpo = conversor.convert(md.read_text(encoding="utf-8"))
+    # Índice con enlaces a cada título principal (##), antes de la primera sección.
+    indice = f'<nav class="indice"><p class="titulo">Contenido</p>{conversor.toc}</nav>'
+    cuerpo = cuerpo.replace("<h2", indice + "<h2", 1)
     html = (f'<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">'
             f'<base href="{CARPETA.as_uri()}/"><title>{md.stem}</title><style>{ESTILO}</style></head>'
             f"<body>{cuerpo}</body></html>")
@@ -55,6 +64,7 @@ def exportar(md: pathlib.Path, exe: str):
         pagina.write_text(html, encoding="utf-8")
         pdf = md.with_suffix(".pdf")
         subprocess.run([exe, "--headless", "--disable-gpu", "--no-pdf-header-footer",
+                        "--generate-pdf-document-outline",
                         f"--print-to-pdf={pdf}", pagina.as_uri()], check=True, capture_output=True)
     print(f"{pdf.name}")
 
