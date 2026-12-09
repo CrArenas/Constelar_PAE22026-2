@@ -2,7 +2,7 @@
 
 Este documento describe cómo está construida Constelar, cómo se instala, compila y configura, y cómo se amplía con nuevas salas. Es para desarrolladores y para quien mantenga el proyecto. El funcionamiento de cada script se explica en *Explicación del código - Constelar*.
 
-> **Nombre:** la aplicación se llama **Constelar** (`productName`). El código, el namespace (`TeatroCelestial`) y el repositorio conservan el nombre interno del proyecto, *Teatro Celestial*.
+> **Nombre:** la aplicación se llama **Constelar** (`productName`). El código y el namespace (`TeatroCelestial`) conservan el nombre interno del proyecto, *Teatro Celestial*. El repositorio se llama `Constelar_PAE22026-2`.
 
 ---
 
@@ -19,7 +19,7 @@ Este documento describe cómo está construida Constelar, cómo se instala, comp
 | Contorno de resaltado | Free Outline / Linework Lite, embebido en `Packages/dev.ameye.linework-lite` |
 | Grabación de video | Unity Recorder 5.1.8 (`com.unity.recorder`), solo en el editor |
 | Lenguaje | C# (namespaces `TeatroCelestial`, `TeatroCelestial.BasesDeDatos` y `TeatroCelestial.Demo`) |
-| Repositorio | `CrArenas/PAE2026-2`, rama `main` |
+| Repositorio | `CrArenas/Constelar_PAE22026-2`, rama `main` |
 
 ---
 

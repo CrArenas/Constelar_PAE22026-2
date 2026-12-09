@@ -1,8 +1,10 @@
 # Constelar
 
-*Aprende uniendo estrellas.* (Nombre interno del proyecto y del código: Teatro Celestial.)
+*Aprende uniendo estrellas.*
 
-Manuales en [`docs/`](docs/): **Manual de usuario**, **Manual técnico** y **Explicación del código**, en Markdown y PDF (`python docs/exportar_pdf.py` regenera los PDF).
+> La aplicación se llama **Constelar** (antes *Teatro Celestial*). El repositorio es `Constelar_PAE22026-2`; el código conserva el nombre interno en sus namespaces (`TeatroCelestial`, `TeatroCelestial.BasesDeDatos`, `TeatroCelestial.Demo`).
+
+Manuales en [`docs/`](docs/): **Manual de usuario**, **Manual técnico** y **Explicación del código**, en Markdown y PDF. `python docs/exportar_pdf.py` regenera los PDF, con un índice enlazado al inicio y marcadores de navegación. Al manual de usuario lo acompaña el video *Recorrido Constelar* (6 min 49 s), una partida completa vista por el jugador.
 
 Aplicación de realidad virtual educativa para la **Práctica Académica Especial (PAE) 2026-2**, Administración de Sistemas Informáticos, Universidad Nacional de Colombia, sede Manizales.
 
@@ -37,7 +39,7 @@ Antes de cada fase aparece un **panel explicativo** frente al jugador. Tiene una
 
 1. **El reto.** Presenta el caso de la biblioteca.
 2. **Fase 1 · Tablas y atributos.**
-   - El cofre del centro guarda una ficha por cada tipo de dato que falta. Cada una tiene un contador de huecos pendientes (×N).
+   - El cofre del centro guarda una ficha por cada tipo de dato que falta. Cada una tiene un contador de huecos pendientes (×N). El cofre se ve estable, sin parpadeos, desde cualquier ángulo.
    - La forma de cada ficha delata su tipo: cubo = INT, prisma = VARCHAR, disco = DATE, moneda = BOOLEAN, cilindro = DECIMAL y llave dorada = PRIMARY KEY.
    - Al agarrar una ficha, encima aparece una placa que explica su tipo de dato, con un ejemplo de la biblioteca (p. ej. *VARCHAR: texto de largo variable, `titulo = 'Cien años de soledad'`*).
    - Cada estantería muestra arriba el nombre de su tabla, y cada hueco el nombre de su columna y su tipo (p. ej. `titulo · VARCHAR`). Los dos van en placas que giran para quedar siempre de frente al jugador, desde cualquier ángulo. En el cofre, cada ficha muestra su tipo y cuántas faltan.
@@ -75,6 +77,7 @@ Antes de cada fase aparece un **panel explicativo** frente al jugador. Tiene una
 
 - **Unity 6000.3.21f1** con Universal Render Pipeline 17.3.
 - XR Interaction Toolkit 3.5.1, OpenXR 1.17 (perfiles Meta Quest y Android XR) y XR Hands 1.8.
+- Unity Recorder 5.1.8, solo en el editor, para grabar el video del recorrido.
 - Visor compatible con OpenXR (probado como objetivo: Meta Quest), o el **XR Interaction Simulator** para probar en PC.
 
 ## Cómo ejecutar
@@ -107,7 +110,9 @@ Assets/
 ├─ Scenes/                 SampleScene (lobby) · Sala_BasesDeDatos
 ├─ Scripts/
 │  ├─ Core/                Piezas reutilizables entre salas
-│  └─ SalaBasesDeDatos/    Mecánicas de la sala + Instrucciones/ (paneles)
+│  ├─ Lobby/               Instrucciones/ (bienvenida del lobby)
+│  ├─ SalaBasesDeDatos/    Mecánicas de la sala + Instrucciones/ (paneles)
+│  └─ Demo/                Recorrido automático para grabar el video
 ├─ Models/                 Teatro (lobby) · BasesDeDatos (sala y kits)
 ├─ Prefabs/                Portales · UI/PanelInstruccion
 ├─ Audio/                  BasesDeDatos (efectos) · Portales · Musica
@@ -116,7 +121,7 @@ Assets/
 ├─ Materials/BasesDeDatos  Puentes de luz, faro y libros
 ├─ Shaders/                ScreenFade (parpadeo VR) · Resalte (faro)
 └─ Settings/               ConfiguracionLocomocion · ResaltadoOutline · presets URP
-docs/                      Manuales (Markdown + PDF)
+docs/                      Manuales (Markdown + PDF) y exportar_pdf.py
 Modelos Blender/           Fuentes .blend del lobby
 Packages/dev.ameye.linework-lite/   Free Outline (embebido)
 ```
@@ -153,6 +158,12 @@ Packages/dev.ameye.linework-lite/   Free Outline (embebido)
 | `TablaReto` | Detecta tablas completas (tótem y estrella). |
 | `ClavijaFK`, `ConectorPK`, `RetoRelaciones`, `PuenteLuz` | Reglas y visuales de las relaciones. |
 | `Celebracion` | Telón y reflectores del cierre. |
+
+**`Demo/`**
+
+| Script | Qué hace |
+|---|---|
+| `RecorridoAutomatico` | Juega la partida completa como un jugador (caminar, agarrar fichas, conectar relaciones, recoger los secretos, volver al lobby) para grabar el video con Unity Recorder. No está en ninguna escena: se lanza con `TeatroCelestial.Demo.RecorridoAutomatico.Iniciar()` en Play. Detalles en el *Manual técnico*, 5.5. |
 
 ### Cómo editar el contenido sin código
 - **Textos e imágenes de los paneles:** `Assets/Scripts/SalaBasesDeDatos/Instrucciones/*.asset`. Las ventanas de corrección (`Correccion_*.asset`) admiten `{origen}` y `{destino}`.
